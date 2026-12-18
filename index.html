@@ -21,7 +21,6 @@
       --accent-soft: #F2EDE6;
       --sage: #6E8275;
       --terra: #B07D62;
-      --slate: #6B7B8C;
       --wood: #6E8A6E;
       --fire: #C07462;
       --earth: #B89B6A;
@@ -52,21 +51,17 @@
       margin-bottom: 6px;
     }
     header h1 {
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 600;
       margin: 0 0 8px;
       letter-spacing: 0.04em;
     }
-    header p {
-      font-size: 13px;
-      color: var(--muted);
-      margin: 0;
-    }
+    header p { font-size: 13px; color: var(--muted); margin: 0; }
     .tabs {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       background: var(--accent-soft);
-      padding: 6px;
+      padding: 5px;
       border-radius: 999px;
       margin: 16px auto 20px;
       overflow-x: auto;
@@ -99,32 +94,15 @@
       margin-bottom: 16px;
       box-shadow: var(--shadow);
     }
-    .card h2 {
-      font-size: 17px;
-      font-weight: 600;
-      margin: 0 0 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .card h3 {
-      font-size: 15px;
-      font-weight: 600;
-      margin: 14px 0 8px;
-      color: var(--text);
-    }
+    .card h2 { font-size: 17px; font-weight: 600; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+    .card h3 { font-size: 15px; font-weight: 600; margin: 16px 0 8px; color: var(--text); }
     .grid-inputs {
       display: grid;
       grid-template-columns: 1.35fr 1fr 1fr;
       gap: 10px;
       margin-bottom: 12px;
     }
-    label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
     input[type="number"], input[type="text"], select, textarea {
       width: 100%;
       min-height: 44px;
@@ -136,26 +114,9 @@
       color: var(--text);
       outline: none;
     }
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
-      background: #FFFFFF;
-    }
-    .row-options {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    .checkbox-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
-      color: var(--text);
-      cursor: pointer;
-      min-height: 44px;
-    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); background: #FFFFFF; }
+    .row-options { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 14px; }
+    .checkbox-label { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text); cursor: pointer; min-height: 44px; }
     .checkbox-label input { width: 18px; height: 18px; accent-color: var(--accent); }
     .btn {
       min-height: 44px;
@@ -168,9 +129,7 @@
       transition: all 0.2s ease;
     }
     .btn-primary { background: var(--accent); color: #FFFFFF; }
-    .btn-primary:hover { opacity: 0.92; }
     .btn-outline { background: transparent; border-color: var(--border); color: var(--text); }
-    .btn-outline:hover { background: var(--accent-soft); }
     .btn-danger { background: #F5E6E4; color: #9E4A3E; }
     .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
     .summary-grid {
@@ -185,15 +144,15 @@
       border-radius: 12px;
       padding: 12px;
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 86px;
     }
     .stat-box .k { font-size: 11px; color: var(--muted); }
     .stat-box .v { font-size: 22px; font-weight: 600; color: var(--text); margin-top: 2px; }
     .stat-box .sub { font-size: 12px; color: var(--accent); margin-top: 2px; }
-    .mode-switch {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .mode-switch { display: flex; gap: 8px; margin-bottom: 14px; }
     .pill {
       display: inline-block;
       padding: 3px 10px;
@@ -204,44 +163,16 @@
       margin: 2px 4px 2px 0;
     }
     .pill.miss { background: #F4E6E2; color: #944A3C; }
-    .pill.note { background: #EAEFE9; color: #4A6352; }
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    @media (max-width: 720px) {
-      .two-col { grid-template-columns: 1fr; }
-    }
-    .grid-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .bar-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-      font-size: 13px;
-    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 720px) { .two-col { grid-template-columns: 1fr; } }
+    .grid-wrap { display: flex; flex-direction: column; align-items: center; }
+    .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13px; }
     .bar-label { width: 32px; font-weight: 600; }
-    .bar-track {
-      flex: 1;
-      height: 12px;
-      background: var(--accent-soft);
-      border-radius: 999px;
-      overflow: hidden;
-    }
+    .bar-track { flex: 1; height: 12px; background: var(--accent-soft); border-radius: 999px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 560px; }
-    th, td {
-      text-align: left;
-      padding: 10px 8px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
     th { color: var(--muted); font-weight: 600; background: #FCFBF9; }
     .num-detail {
       border: 1px solid var(--border);
@@ -271,7 +202,7 @@
     }
     .detail-label {
       flex-shrink: 0;
-      min-width: 72px;
+      min-width: 76px;
       font-size: 12px;
       font-weight: 600;
       color: var(--muted);
@@ -283,6 +214,7 @@
     }
     .detail-label.good { background: #E9F0EC; color: #4A6352; }
     .detail-label.warn { background: #F6ECE9; color: #944A3C; }
+    .detail-label.info { background: #EEF1F4; color: #4C6073; }
     .crystal-box {
       background: #FFFFFF;
       border: 1px solid var(--border);
@@ -302,7 +234,7 @@
     .crystal-row:first-child { padding-top: 0; }
     .crystal-tag {
       flex-shrink: 0;
-      min-width: 72px;
+      min-width: 76px;
       font-size: 12px;
       font-weight: 600;
       color: var(--accent);
@@ -312,12 +244,17 @@
       border-radius: 6px;
       text-align: center;
     }
-    .crystal-list {
+    .crystal-chip {
+      display: inline-block;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      font-size: 13px;
       color: var(--text);
-      font-weight: 500;
-      line-height: 1.5;
     }
-    .hand-note {
+    .note-box {
       background: #F4F1E8;
       border-left: 3px solid var(--accent);
       padding: 10px 12px;
@@ -325,6 +262,59 @@
       font-size: 13px;
       margin-top: 10px;
       color: #4E463B;
+      line-height: 1.6;
+    }
+    .note-title { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+    .note-item { margin: 2px 0; }
+    .line-list, .overflow-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+    .line-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #FCFBF9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+    .overflow-item {
+      background: #E9F0EC;
+      color: #4A6352;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .overflow-item.warn { background: #F6ECE9; color: #944A3C; }
+    .line-badge {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .line-badge.main { background: #F0E6DC; color: #8C5A3C; }
+    .line-badge.sub { background: #E9F0EC; color: #4A6352; }
+    .miss-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .miss-card {
+      background: #FFFBF9;
+      border: 1px solid #EBDAD3;
+      color: #944A3C;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .ok-card {
+      background: #E9F0EC;
+      color: #4A6352;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-block;
     }
     .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .chip {
@@ -348,6 +338,20 @@
       margin: 12px auto;
       background: #FAF8F5;
     }
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .benefit-item {
+      background: #FCFBF9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 500;
+    }
     .hidden { display: none !important; }
     .toast {
       position: fixed;
@@ -366,137 +370,27 @@
     }
     .toast.show { opacity: 1; }
     .muted { color: var(--muted); font-size: 13px; }
-    /* 全站統一一目了然排版 */
-    .line-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: 6px;
-    }
-    .line-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: #FCFBF9;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 13px;
-      color: var(--text);
-    }
-    .line-badge {
-      flex-shrink: 0;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-    .line-badge.main { background: #F0E6DC; color: #8C5A3C; }
-    .line-badge.sub { background: #E9F0EC; color: #4A6352; }
-    .miss-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-    }
-    .miss-card {
-      background: #FFFBF9;
-      border: 1px solid #EBDAD3;
-      color: #944A3C;
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .ok-card {
-      background: #E9F0EC;
-      color: #4A6352;
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      display: inline-block;
-    }
-    .stat-box {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      min-height: 86px;
-    }
-    .table-wrap table th, .table-wrap table td {
-      padding: 12px 10px;
-    }
-    .crystal-chip {
-      display: inline-block;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 2px 8px;
-      margin: 2px 4px 2px 0;
-      font-size: 13px;
-      color: var(--text);
-    }
-    .note-box {
-      background: #F4F1E8;
-      border-left: 3px solid var(--accent);
-      padding: 10px 12px;
-      border-radius: 0 8px 8px 0;
-      font-size: 13px;
-      margin-top: 10px;
-      color: #4E463B;
-      line-height: 1.6;
-    }
-    .note-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 4px;
-    }
-    .note-item {
-      margin: 2px 0;
-    }
-    .overflow-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .overflow-item {
-      background: #E9F0EC;
-      color: #4A6352;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 13px;
-      font-weight: 500;
-    }
-    .search-meta {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 4px;
-    }
   </style>
 </head>
 <body>
 <div class="container">
   <header>
-    <div class="eyebrow">NUMEROLOGY &amp; CRYSTAL JOURNAL</div>
+    <div class="eyebrow">NUMEROLOGY &amp; CRYSTAL JOURNAL · 2023 EDITION</div>
     <h1>生命靈數與水晶計算器</h1>
-    <p>依《澳洲自然能量療法學院》教材與手寫筆記建置 · 離線單檔 PWA 版</p>
+    <p>依《澳洲自然能量療法學院》完整講義（P.8–45、P.53–56）與手寫筆記建置</p>
   </header>
 
   <nav class="tabs" role="tablist">
     <button class="tab-btn active" data-tab="calc">命盤計算</button>
-    <button class="tab-btn" data-tab="search">缺數／五行速查</button>
-    <button class="tab-btn" data-tab="db">水晶資料庫</button>
+    <button class="tab-btn" data-tab="handbook">教材手冊</button>
+    <button class="tab-btn" data-tab="search">水晶速查</button>
+    <button class="tab-btn" data-tab="db">資料庫</button>
   </nav>
 
   <!-- 分頁 1：命盤計算 -->
   <section id="tab-calc">
     <div class="card">
-      <h2>輸入出生日期</h2>
+      <h2>輸入出生日期與英文姓名</h2>
       <div class="grid-inputs">
         <div>
           <label for="inYear">西元年 YYYY</label>
@@ -510,6 +404,10 @@
           <label for="inDay">日 DD</label>
           <input type="number" id="inDay" min="1" max="31" placeholder="1 - 31" />
         </div>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label for="inName">英文拼音姓名（選填，計算畢達哥拉斯「顯示數／名字數」P.55）</label>
+        <input type="text" id="inName" placeholder="例如：LYU WAN RONG" />
       </div>
       <div class="row-options">
         <label class="checkbox-label">
@@ -542,6 +440,7 @@
       <div class="card">
         <h2>核心數字總覽</h2>
         <div class="summary-grid" id="coreSummary"></div>
+        <div id="nameCalcDetail" class="note-box hidden" style="margin-top:12px;"></div>
       </div>
 
       <!-- 專業解析視圖 -->
@@ -551,8 +450,10 @@
             <h2 style="width:100%;">東方生命靈數九宮格</h2>
             <svg id="gridSvg" viewBox="0 0 300 300" width="270" height="270" aria-label="生命靈數九宮格"></svg>
             <div id="overflowNotes" style="width:100%;margin-top:8px;"></div>
-            <div class="hand-note" style="width:100%;">
-              <strong>手寫規則提醒：</strong>圈數過多，會跑到下一個數字！（例：1 很多 4、5 圈會變成 2）
+            <div class="note-box" style="width:100%;">
+              <div class="note-title">九宮格圈數規則（教材＋P.16 手寫筆記）</div>
+              <div class="note-item">• 每個數字超過 2 個：優缺點皆明顯。</div>
+              <div class="note-item">• 圈數達 4–5 個：負面傾向與失衡風險加重，且能量會跑到下一個數字（例：1 有 4–5 個會變成 2）。</div>
             </div>
           </div>
 
@@ -567,18 +468,18 @@
         </div>
 
         <div class="card">
-          <h2>1–9 數字解析、手寫筆記與專屬水晶</h2>
+          <h2>1–9 數字解析、脈輪、職業與專屬水晶（P.14–33、P.56）</h2>
           <div id="numberDetails"></div>
         </div>
 
         <div class="card">
-          <h2>補空缺數水晶配色表（第 55 頁）</h2>
+          <h2>補空缺數水晶配色表（完整版 P.55）</h2>
           <div class="table-wrap">
             <table id="missingColorTable">
               <thead>
                 <tr>
                   <th>數字</th>
-                  <th>對應色彩</th>
+                  <th>對應顏色</th>
                   <th>推薦水晶</th>
                 </tr>
               </thead>
@@ -622,7 +523,90 @@
     </div>
   </section>
 
-  <!-- 分頁 2：缺數／五行水晶速查 -->
+  <!-- 分頁 2：教材手冊（第三、四、五、七章＋手寫筆記總覽） -->
+  <section id="tab-handbook" class="hidden">
+    <div class="card">
+      <h2>第三章｜五行與水晶（P.34–39）</h2>
+      <div class="detail-row">
+        <span class="detail-label good">相生關係</span>
+        <span>木生火 → 火生土 → 土生金 → 金生水 → 水生木</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label warn">相剋關係</span>
+        <span>木克土、土克水、水克火、火克金、金克木</span>
+      </div>
+      <div class="table-wrap" style="margin-top:10px;">
+        <table>
+          <thead>
+            <tr>
+              <th>五行</th>
+              <th>顏色／方位</th>
+              <th>對應生肖</th>
+              <th>同屬性水晶</th>
+              <th>相生屬性水晶</th>
+            </tr>
+          </thead>
+          <tbody id="fiveElementsTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>第四章｜西方的四元素（P.39–44）</h2>
+      <div id="fourElementsList"></div>
+      <div class="note-box">
+        <div class="note-title">P.35 手寫個人星盤配置</div>
+        <div class="note-item">• 上升：牡羊（火象）</div>
+        <div class="note-item">• 太陽：巨蟹（水象）</div>
+        <div class="note-item">• 月亮：射手（火象）</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>第五章｜水晶飾品十重益處（P.45）</h2>
+      <div class="benefit-grid" id="crystalBenefitsGrid"></div>
+    </div>
+
+    <div class="card">
+      <h2>第七章｜畢達哥拉斯字母與數字對應表（P.55）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>數字</th><th>對應英文字母</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1</strong></td><td>A, J, S</td></tr>
+            <tr><td><strong>2</strong></td><td>B, K, T</td></tr>
+            <tr><td><strong>3</strong></td><td>C, L, U</td></tr>
+            <tr><td><strong>4</strong></td><td>D, M, V</td></tr>
+            <tr><td><strong>5</strong></td><td>E, N, W</td></tr>
+            <tr><td><strong>6</strong></td><td>F, O, X</td></tr>
+            <tr><td><strong>7</strong></td><td>G, P, Y</td></tr>
+            <tr><td><strong>8</strong></td><td>H, Q, Z</td></tr>
+            <tr><td><strong>9</strong></td><td>I, R</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note-box">
+        <div class="note-title">P.55 手寫姓名數範例</div>
+        <div class="note-item">• LYU WAN RONG：3+7+3+5+1+5+9+6+5+7 = <strong>51</strong> → 5+1 = <strong>6</strong></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>手寫筆記總整理（依頁碼 P.14–P.55）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>頁碼</th><th>對應主題</th><th>手寫筆記內容</th></tr>
+          </thead>
+          <tbody id="handNotesTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 分頁 3：缺數／五行水晶速查 -->
   <section id="tab-search" class="hidden">
     <div class="card">
       <h2>缺數／五行水晶速查器</h2>
@@ -655,7 +639,7 @@
     </div>
   </section>
 
-  <!-- 分頁 3：水晶資料庫後台 -->
+  <!-- 分頁 4：水晶資料庫後台 -->
   <section id="tab-db" class="hidden">
     <div class="card">
       <h2>新增／編輯水晶資料</h2>
@@ -728,176 +712,254 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const STORAGE_KEY = 'numerology_crystal_db_v1';
+const STORAGE_KEY = 'numerology_crystal_db_v5';
 
 const NUM_DATA = {
   1: {
-    name: '數字 1｜開創與獨立',
+    name: '數字 1｜創始與領導',
+    core: '創始、領導、自主、獨立',
     element: '木',
-    strengths: '勇於創新、具備強大領導力、思維獨立、執行力強、自立自強。',
-    weaknesses: '固執己見、自我中心、性格急躁、過度自信、想控制一切。',
-    note: '手寫筆記：愛面子：1, 3, 8 ｜ 身體對應：手、腳有關 ｜ 修頁課（修功課）｜ 紅瑪瑙旁註記「紅曜石」。',
+    chakra: '海底輪／紅色',
+    missingHint: '較隨和但缺主見，需培養獨立思考與維護權益',
+    career: '高階主管、政治家、指揮家、藝術家、高級軍官',
+    note: '愛面子：1, 3, 8｜身體對應：手、腳有關｜修真（？）、課（？）｜P.15「紅瑪瑙」下方手寫註記：紅曜石',
     crystals: {
-      overall: ['紅寶石', '黑曜石', '紅瑪瑙（手寫註記：紅曜石）'],
+      overall: ['紅寶石', '黑曜石', '紅瑪瑙（註：紅曜石）'],
       strength: ['鈦晶', '金色托帕石', '石榴石'],
       improve: ['黃水晶', '紫水晶', '粉晶']
     },
-    missingColor: '紅色／黑色',
-    missingCrystals: '紅寶石、黑曜石、紅瑪瑙、石榴石'
+    missingColor: '紅色',
+    missingCrystals: '紅寶石、紅石榴、紅虎眼、紅玉髓、紅尖晶石、珊瑚'
   },
   2: {
-    name: '數字 2｜平衡與合作',
+    name: '數字 2｜和諧與協調',
+    core: '和諧、協調、溝通、平衡',
     element: '水',
-    strengths: '重視合作、洞察力強、善解人意、穩重可靠、重視美感。',
-    weaknesses: '過於重視形式、易受他人影響、缺乏主見、猶豫不決。',
-    note: '手寫筆記：身體對應「手、眼」｜ 修廣（修量）｜ 在意別人看法 ｜ 圈數過多會進位到下一個數字。',
+    chakra: '臍輪／橙色',
+    missingHint: '獨立但直接缺乏變通與同理，審美與敏感度較弱',
+    career: '外交官、心理諮商師、護士、空服人員、設計師',
+    note: '圈數過多會跑到下一個數字（例：1 有 4–5 個會變成 2）｜手、眼 修復｜在意別人看法｜P.17 頁首：游離、2, 3',
     crystals: {
       overall: ['月光石', '黃鐵礦', '黃虎眼'],
       strength: ['粉晶', '紫水晶', '東陵玉'],
       improve: ['藍紋瑪瑙', '葡萄石', '祖母綠']
     },
-    missingColor: '粉色／白色／藍色',
-    missingCrystals: '月光石、粉晶、藍紋瑪瑙、白水晶'
+    missingColor: '橙色',
+    missingCrystals: '太陽石、鈦晶、紅石榴、黃虎眼'
   },
   3: {
-    name: '數字 3｜創造與表達',
+    name: '數字 3｜創意與表達',
+    core: '創意、表達、多元、原創',
     element: '火',
-    strengths: '富有創造力、勇於創新、想像力豐富、表達力強、樂觀積極。',
-    weaknesses: '衝動躁進、任性自我、虛榮自負、三分鐘熱度、喜怒無常。',
-    note: '手寫筆記：愛面子：1, 3, 8 ｜ 對應「嘴／溝通」｜ 修高度。',
+    chakra: '太陽神經叢／黃色',
+    missingHint: '穩重內斂但不善言詞，易懷才不遇，需學習展示自己',
+    career: '設計師、作家、歌手演員、藝術家、教師',
+    note: '愛面子：1, 3, 8｜P.18：喉嚨 溝通｜P.19：修高度、要有 3 的能量',
     crystals: {
       overall: ['黃水晶', '紅寶石', '藍托帕石'],
       strength: ['紫黃晶', '蘇打石', '黃髮晶'],
       improve: ['孔雀石', '黑曜石', '虎眼石']
     },
-    missingColor: '黃色／橙色',
-    missingCrystals: '黃水晶、紫黃晶、虎眼石、橙方解石'
+    missingColor: '黃色',
+    missingCrystals: '黃水晶、琥珀、黃色方解石、黃鐵礦、黃虎眼'
   },
   4: {
-    name: '數字 4｜穩定與實踐',
+    name: '數字 4｜堅持與穩固',
+    core: '堅持、安全、規律、穩固',
     element: '土',
-    strengths: '認真負責、善於規劃、踏實可靠、注重細節、善於守財。',
-    weaknesses: '固執己見、排斥改變、缺乏靈活性、悲觀易緊張、過度自律。',
-    note: '手寫筆記：身體、大地之母、要多抱抱 ｜ 頁頂註記「44/8 大老闆」。',
+    chakra: '心輪／綠色',
+    missingHint: '隨性但不夠周全、難堅持目標，理財能力較弱',
+    career: '會計師、工程師、程序員、行政管理、生產管理',
+    note: 'P.20：身體、大地之母、要多抱抱｜P.21：44/8 大老闆',
     crystals: {
       overall: ['東陵玉', '樹枝瑪瑙', '石榴石'],
       strength: ['黃虎眼', '綠拉長石', '鈦晶'],
       improve: ['紅寶石', '黝簾石', '縞瑪瑙']
     },
-    missingColor: '綠色／大地色',
-    missingCrystals: '東陵玉、綠幽靈、樹枝瑪瑙、黃虎眼'
+    missingColor: '綠色',
+    missingCrystals: '東陵玉、祖母綠、玉、葡萄石、孔雀石、天河石、橄欖石、綠螢石、綠松石'
   },
   5: {
-    name: '數字 5｜變化與自由',
+    name: '數字 5｜自由與變化',
+    core: '自由、挑戰、變化、冒險',
     element: '火',
-    strengths: '冒險創新、思維開放、靈活多變、熱情傳播力強、多才多藝。',
-    weaknesses: '難以專注、衝動盲動、輕易厭倦、缺乏自律、行為不可靠。',
-    note: '手寫筆記：對應「心」｜「5 太強 小心 說黑是黑 說白是白」。',
+    chakra: '喉輪／藍色',
+    missingHint: '沉穩但易單調、怕新事物，思考較死板或有選擇障礙',
+    career: '廣告設計師、作家、旅遊業、公關、理財顧問',
+    note: 'P.22：心｜P.23：5 太強 小心，說黑是黑 說白是白',
     crystals: {
       overall: ['天河石', '祖母綠', '紅寶石'],
       strength: ['藍紋瑪瑙', '蘇打石', '黃水晶'],
       improve: ['虎眼石', '水草瑪瑙', '黑曜石']
     },
-    missingColor: '藍綠色／黃色',
-    missingCrystals: '天河石、蘇打石、水草瑪瑙、黃水晶'
+    missingColor: '藍色',
+    missingCrystals: '藍紋瑪瑙、天使石、海藍寶、拉利瑪、丹泉石（坦桑石）、藍托帕、藍綠松石'
   },
   6: {
-    name: '數字 6｜愛與和諧',
+    name: '數字 6｜關懷與接納',
+    core: '關懷、同理、愛、接納',
     element: '土',
-    strengths: '關懷他人、同理心強、重視人際、無私奉獻、負責任。',
-    weaknesses: '過於理想化、情緒脆弱、過度體貼忽略自己、難做決定。',
-    note: '第 55 頁手寫姓名數範例：L Y U W A N R O N G = 51 → 5+1 = 6。',
+    chakra: '眉心輪／靛色',
+    missingHint: '較自我中心、不夠細心易出錯，情感表達較遲鈍',
+    career: '社工、護士、心理諮商師、教師、設計師',
+    note: 'P.55 姓名數手寫範例：LYU WAN RONG = 51 → 5+1 = 6',
     crystals: {
       overall: ['天青石', '鳳凰石', '琥珀'],
       strength: ['摩根石', '粉晶', '綠瑪瑙'],
       improve: ['東陵玉', '黑曜石', '祖母綠']
     },
-    missingColor: '粉色／水藍色',
-    missingCrystals: '摩根石、粉晶、天青石、鳳凰石'
+    missingColor: '靛色',
+    missingCrystals: '藍晶石、堇青石、青金石、藍銅礦、彼得石、藍紋石'
   },
   7: {
-    name: '數字 7｜真理與智慧',
+    name: '數字 7｜分析與理性',
+    core: '分析、理性、敏銳、思考',
     element: '水',
-    strengths: '探究心強、邏輯思維優秀、學習能力強、重視本質、冷靜分析。',
-    weaknesses: '過於理性忽視情感、固執己見、過度苛刻、孤僻內向。',
-    note: '手寫筆記：第 31 頁右上角「2.7.9 紫水晶」。',
+    chakra: '頂輪／紫色',
+    missingHint: '易滿足但缺理想與動力，易怕麻煩或缺乏理性思維',
+    career: '研究員、分析師、程式設計師、律師、心理諮商師',
+    note: '脈輪對應頂輪紫色，強化內在覺察與真理分析',
     crystals: {
       overall: ['紫水晶', '黃色托帕石', '紫鋰輝'],
       strength: ['紫水晶', '藍虎眼', '白水晶'],
       improve: ['橙色方解石', '葡萄石', '草莓晶']
     },
-    missingColor: '紫色／藍色',
-    missingCrystals: '紫水晶、藍虎眼、白水晶、紫鋰輝'
+    missingColor: '紫色',
+    missingCrystals: '紫水晶、紫黃晶、紫鋰輝、紫龍晶、鋰雲母、紫雲母'
   },
   8: {
-    name: '數字 8｜權力與豐盛',
+    name: '數字 8｜財富與務實',
+    core: '財富、物質、事業、務實',
     element: '金',
-    strengths: '忠誠可靠、具企業家精神、組織力強、果斷執行、理財直覺佳。',
-    weaknesses: '過度重視物質、控制慾強、言語傷人、冷漠高傲、重結果。',
-    note: '手寫筆記：愛面子：1, 3, 8 ｜「44/8 大老闆」｜「粉、金水晶、白水晶、粉晶」。',
+    chakra: '第八輪／金色、粉色',
+    missingHint: '隨和但缺領導力與野心，需培養上進心與組織力',
+    career: '企業家、政治家、金融家、商人、高階管理者',
+    note: '愛面子：1, 3, 8｜P.29：44/8 大老闆｜粉、金水晶、白水晶、粉晶｜P.31 右上角：2.79 葉使命（？）',
     crystals: {
       overall: ['白水晶', '天青石', '藍晶石'],
       strength: ['黑碧璽', '黃水晶', '綠瑪瑙'],
       improve: ['黑曜石', '薔薇輝石', '綠柱石']
     },
-    missingColor: '金色／黑色／白色',
-    missingCrystals: '鈦晶、黃水晶、黑碧璽、黑曜石、白水晶'
+    missingColor: '金色、粉色',
+    missingCrystals: '金髮晶、鈦晶、太陽石、粉晶、粉摩根石、草莓晶、紅紋石、薔薇輝石、粉歐寶'
   },
   9: {
-    name: '數字 9｜智慧與大愛',
+    name: '數字 9｜大愛與智慧',
+    core: '大愛、博愛、奉獻、智慧',
     element: '金',
-    strengths: '富有想像力、善良熱心、充滿正能量、追求真善美與靈性成長。',
-    weaknesses: '過於理想化、感性用事、過於天真、付出太多缺乏自我照顧。',
-    note: '手寫筆記：「智慧數」｜「2.7.9 紫水晶」｜ 缺點旁註記「逃避、不想面對現實」。',
+    chakra: '第九輪／白色',
+    missingHint: '較自我中心、缺同理心，需學習傾聽與為他人著想',
+    career: '社工、志工、教師、護理人員、心理諮商',
+    note: 'P.31：「智慧欸」｜P.32 九號人缺點旁：逃避、不想面對現實',
     crystals: {
       overall: ['碧玉', '白松石', '祖母綠'],
       strength: ['紫龍晶', '月光石', '蛋白石'],
       improve: ['白水晶', '紫鋰輝', '鋰雲母']
     },
-    missingColor: '紫色／白色／綠色',
-    missingCrystals: '紫龍晶、紫鋰輝、白松石、白水晶、鋰雲母'
+    missingColor: '白色、黃色',
+    missingCrystals: '珍珠、透石膏、蛋白石、月光石、拉長石、黃水晶、琥珀、黃色方解石、黃鐵礦、黃虎眼'
   }
 };
 
-const DEFAULT_CRYSTALS = [
-  { id: 'c1', name: '紅寶石', nums: [1,3,4,5], element: '火', cat: '整體療癒', desc: '激發領導力、熱情與行動力，消除陰鬱情緒。' },
-  { id: 'c2', name: '黑曜石', nums: [1,3,5,6,8], element: '水', cat: '改善缺點', desc: '過濾負面能量、平衡物質慾望、提升專注力。' },
-  { id: 'c3', name: '紅瑪瑙', nums: [1], element: '火', cat: '整體療癒', desc: '保持理性思維與自我控制（手寫註記：紅曜石）。' },
-  { id: 'c4', name: '鈦晶', nums: [1,4,8], element: '土', cat: '發揮長處', desc: '激發創造力與勇氣，穩定情感並增強安全感。' },
-  { id: 'c5', name: '黃水晶', nums: [1,3,5,8], element: '土', cat: '發揮長處', desc: '增強理性思維、團隊合作、組織決斷與自信。' },
-  { id: 'c6', name: '紫水晶', nums: [1,2,7,9], element: '火', cat: '發揮長處', desc: '提升智慧與直覺，抒解壓力（手寫：2.7.9 紫水晶）。' },
-  { id: 'c7', name: '粉晶', nums: [1,2,6,8], element: '火', cat: '發揮長處', desc: '化解冷漠、帶來愛與溫柔，促進同理心與自愛。' },
-  { id: 'c8', name: '月光石', nums: [2,9], element: '水', cat: '整體療癒', desc: '增強同理心與直覺，化解衝突並促進平靜。' },
-  { id: 'c9', name: '藍紋瑪瑙', nums: [2,5], element: '水', cat: '改善缺點', desc: '加強溝通與傾聽能力，帶來寧靜平衡思緒。' },
-  { id: 'c10', name: '葡萄石', nums: [2,7], element: '木', cat: '改善缺點', desc: '舒緩負面情緒與固執，增加包容心。' },
-  { id: 'c11', name: '祖母綠', nums: [2,5,6,9], element: '木', cat: '整體療癒', desc: '平衡情感與理智，減少過度依賴與付出。' },
-  { id: 'c12', name: '東陵玉', nums: [2,4,6], element: '木', cat: '整體療癒', desc: '平衡理性與感性，減少焦躁不安。' },
-  { id: 'c13', name: '黃虎眼', nums: [2,3,4,5], element: '土', cat: '整體療癒', desc: '過濾雜念、增強組織管理與控制衝動。' },
-  { id: 'c14', name: '蘇打石', nums: [3,5], element: '水', cat: '發揮長處', desc: '提升溝通協調與交際能力，激發創造動力。' },
-  { id: 'c15', name: '石榴石', nums: [1,4], element: '火', cat: '整體療癒', desc: '打破既定習慣，促進積極公正與堅強意志。' },
-  { id: 'c16', name: '天河石', nums: [5], element: '水', cat: '整體療癒', desc: '提升勇於創新與專注目標，保持樂觀。' },
-  { id: 'c17', name: '天青石', nums: [6,8], element: '水', cat: '整體療癒', desc: '提升幸福感與內心財富，減輕憂鬱情緒。' },
-  { id: 'c18', name: '白水晶', nums: [7,8,9], element: '金', cat: '整體療癒', desc: '淨化心情、過濾雜念、提升專注力與清晰思緒。' },
-  { id: 'c19', name: '紫鋰輝', nums: [7,9], element: '火', cat: '改善缺點', desc: '設定健康邊界、平衡衝動急躁、提醒自愛。' },
-  { id: 'c20', name: '黑碧璽', nums: [8], element: '水', cat: '發揮長處', desc: '強化領導魅力、行動力與毅力，協助顯化豐盛。' },
-  { id: 'c21', name: '紫龍晶', nums: [9], element: '火', cat: '發揮長處', desc: '增強愛與光、勇氣與堅持的力量。' },
-  { id: 'c22', name: '鋰雲母', nums: [9], element: '水', cat: '改善缺點', desc: '保持冷靜、避免衝動，化解易怒與壓力。' },
-  { id: 'c23', name: '藍晶石', nums: [8], element: '水', cat: '整體療癒', desc: '穩定情緒、消除困惑，促進理性與真理。' }
+// P.54 教材完整星座數與水晶
+const ZODIACS = [
+  { name: '牡羊座', num: 1, raw: '1', element: '火', crystal: '紫水晶、雞血石', start: [3,21], end: [4,19] },
+  { name: '金牛座', num: 2, raw: '2', element: '土', crystal: '藍寶石', start: [4,20], end: [5,20] },
+  { name: '雙子座', num: 3, raw: '3', element: '風', crystal: '瑪瑙', start: [5,21], end: [6,21] },
+  { name: '巨蟹座', num: 4, raw: '4', element: '水', crystal: '綠寶石', start: [6,22], end: [7,22] },
+  { name: '獅子座', num: 5, raw: '5', element: '火', crystal: '虎眼石、縞瑪瑙', start: [7,23], end: [8,22] },
+  { name: '處女座', num: 6, raw: '6', element: '土', crystal: '紅寶石、紅玉髓', start: [8,23], end: [9,22] },
+  { name: '天秤座', num: 7, raw: '7', element: '風', crystal: '青金石、金綠寶石', start: [9,23], end: [10,23] },
+  { name: '天蠍座', num: 8, raw: '8', element: '水', crystal: '黃玉、綠柱石', start: [10,24], end: [11,22] },
+  { name: '射手座', num: 9, raw: '9', element: '火', crystal: '藍寶石、黃水晶', start: [11,23], end: [12,21] },
+  { name: '摩羯座', num: 1, raw: '10→1', element: '土', crystal: '黑曜石、紅寶石', start: [12,22], end: [1,19] },
+  { name: '水瓶座', num: 2, raw: '11→2', element: '風', crystal: '紫水晶、石榴石', start: [1,20], end: [2,18] },
+  { name: '雙魚座', num: 3, raw: '12→3', element: '水', crystal: '珊瑚、紫水晶', start: [2,19], end: [3,20] }
 ];
 
-const ZODIACS = [
-  { name: '摩羯座', num: 1, element: '土', crystal: '石榴石／黑曜石', start: [12,22], end: [1,19] },
-  { name: '水瓶座', num: 2, element: '風', crystal: '紫水晶／螢石', start: [1,20], end: [2,18] },
-  { name: '雙魚座', num: 3, element: '水', crystal: '海藍寶／月光石', start: [2,19], end: [3,20] },
-  { name: '牡羊座', num: 4, element: '火', crystal: '紅寶石／石榴石', start: [3,21], end: [4,19] },
-  { name: '金牛座', num: 5, element: '土', crystal: '祖母綠／黃虎眼', start: [4,20], end: [5,20] },
-  { name: '雙子座', num: 6, element: '風', crystal: '黃水晶／瑪瑙', start: [5,21], end: [6,21] },
-  { name: '巨蟹座', num: 7, element: '水', crystal: '月光石／白水晶', start: [6,22], end: [7,22] },
-  { name: '獅子座', num: 8, element: '火', crystal: '太陽石／黃水晶', start: [7,23], end: [8,22] },
-  { name: '處女座', num: 9, element: '土', crystal: '紅玉髓／東陵玉', start: [8,23], end: [9,22] },
-  { name: '天秤座', num: 1, element: '風', crystal: '粉晶／青金石', start: [9,23], end: [10,23] },
-  { name: '天蠍座', num: 2, element: '水', crystal: '黑曜石／紫水晶', start: [10,24], end: [11,22] },
-  { name: '射手座', num: 3, element: '火', crystal: '綠松石／紫水晶', start: [11,23], end: [12,21] }
+const PYTHAGORAS_MAP = {
+  A:1, J:1, S:1,
+  B:2, K:2, T:2,
+  C:3, L:3, U:3,
+  D:4, M:4, V:4,
+  E:5, N:5, W:5,
+  F:6, O:6, X:6,
+  G:7, P:7, Y:7,
+  H:8, Q:8, Z:8,
+  I:9, R:9
+};
+
+const FIVE_ELEMENTS_DATA = [
+  { el:'金', color:'白色、金色／西方', zodiac:'猴、雞', same:'黃水晶、白水晶、銀髮晶', gen:'（土）金髮/鈦晶、太陽石、黃虎眼' },
+  { el:'木', color:'綠色／東方', zodiac:'虎、兔', same:'翡翠、祖母綠、玉髓', gen:'（水）藍晶石、青金石、海藍寶' },
+  { el:'水', color:'黑色、藍色、藍黑色／北方', zodiac:'鼠、豬', same:'藍寶石、青金石、藍晶石', gen:'（金）白水晶、透石膏、黃水晶' },
+  { el:'火', color:'紅色、紫紅、橙／南方', zodiac:'蛇、馬', same:'紅玉髓、紫水晶、琥珀', gen:'（木）綠幽靈、翡翠、綠螢石' },
+  { el:'土', color:'黃色、褐色、咖啡色／中央', zodiac:'牛、龍、羊、狗', same:'金髮/鈦晶、太陽石、黃虎眼', gen:'（火）紅寶石、紫水晶、紫鋰輝' }
+];
+
+const FOUR_ELEMENTS_DATA = [
+  { name:'火元素 △', signs:'牡羊、獅子、射手', meaning:'能量、熱情、活力與轉變', crystals:'紅瑪瑙、紅玉髓、紅寶石、石榴石、火蛋白石、太陽石、琥珀' },
+  { name:'土元素 ▽̶', signs:'金牛、處女、摩羯', meaning:'穩定、實際、務實和安全', crystals:'瑪瑙、孔雀石、玉石、綠水晶、綠蛋白石、石榴石、東陵玉、碧玉' },
+  { name:'風元素 △̶', signs:'雙子、天秤、水瓶', meaning:'自由、靈活、動態和溝通', crystals:'藍寶石、綠柱石、白螢石、藍晶、天青石、藍磷灰石、天使石、天河石' },
+  { name:'水元素 ▽', signs:'巨蟹、天蠍、雙魚', meaning:'情感、直覺、流動和和諧', crystals:'蛋白石、月光石、海藍寶、藍晶、青玉、珍珠、蘇打石、青金石' }
+];
+
+const CRYSTAL_BENEFITS = [
+  '1. 平衡情緒', '2. 改善睡眠', '3. 增強思考與記憶', '4. 促進人際和諧', '5. 提升活力與免疫力',
+  '6. 激發創造與直覺力', '7. 保護能量場遠離負能量', '8. 增強內在力量與自信', '9. 固定療效意圖', '10. 全面身心健康益處'
+];
+
+const HAND_NOTES = [
+  ['P.14', '第二章 數字 1', '「愛面子：1, 3, 8」／「手、腳有關」／「修真（？）、課（？）」'],
+  ['P.15', '數字 1（整體療癒水晶）', '「紅曜石」（寫在「3. 紅瑪瑙」下方）'],
+  ['P.16', '頁首（九宮格規則）', '「圈數過多，會跑到下一個數字，例：1 很多 4, 5 個會變成 2」'],
+  ['P.16', '第二章 數字 2', '「手、眼 修復」／「在意別人看法」'],
+  ['P.17', '第二章 數字 2', '「游離、2, 3」'],
+  ['P.18', '第二章 數字 3', '「喉嚨 溝通」'],
+  ['P.19', '第二章 數字 3', '「修高度」／「要有 3 的能量」'],
+  ['P.20', '第二章 數字 4', '「身體、大地之母、要多抱抱」'],
+  ['P.21', '第二章 數字 4', '「44/8 大老闆」'],
+  ['P.22', '第二章 數字 5', '「心」'],
+  ['P.23', '第二章 數字 5', '「5 太強 小心，說黑是黑 說白是白」'],
+  ['P.29', '第二章 數字 8', '「44/8 大老闆」／「粉、金水晶、白水晶、粉晶」'],
+  ['P.31', '數字 8（頁右上角）', '「2.79 葉使命（？）」'],
+  ['P.31', '第二章 數字 9', '「智慧欸」'],
+  ['P.32', '數字 9（缺點）', '「逃避、不想面對現實」'],
+  ['P.35', '第三章（頁首）', '「上升、太陽、月亮／牡羊、巨蟹、射手／火、水、火」'],
+  ['P.55', '畢達哥拉斯對應表', '3+7+3+5+1+5+9+6+5+7 = 51 ／ LYU WAN RONG = 6']
+];
+
+const DEFAULT_CRYSTALS = [
+  { id: 'c1', name: '紅寶石', nums: [1,3,4,5], element: '火', cat: '整體療癒', desc: '1/3/5整體療癒、4改善缺點、1紅補缺數、處女/摩羯星座水晶。' },
+  { id: 'c2', name: '黑曜石', nums: [1,3,5,6], element: '水', cat: '整體療癒', desc: '1整體療癒、3/5/6/8改善缺點、摩羯座對應水晶。' },
+  { id: 'c3', name: '紅瑪瑙', nums: [1], element: '火', cat: '整體療癒', desc: '1整體療癒（P.15 下方手寫註記：紅曜石）。' },
+  { id: 'c4', name: '鈦晶', nums: [1,2,4,8], element: '土', cat: '發揮長處', desc: '1/4發揮長處、2橙/8金補缺數、土屬性同屬性水晶。' },
+  { id: 'c5', name: '黃水晶', nums: [1,3,5,8,9], element: '土', cat: '發揮長處', desc: '1改善缺點、3整體療癒、5/8發揮長處、3/9黃補缺數、射手座水晶。' },
+  { id: 'c6', name: '紫水晶', nums: [1,2,7], element: '火', cat: '整體療癒', desc: '1改善缺點、2發揮長處、7整體與長處、牡羊/水瓶/雙魚水晶。' },
+  { id: 'c7', name: '粉晶', nums: [1,2,6,8], element: '火', cat: '發揮長處', desc: '1改善缺點、2/6發揮長處、8粉補缺數（P.29 手寫補充）。' },
+  { id: 'c8', name: '月光石', nums: [2,9], element: '水', cat: '整體療癒', desc: '2整體療癒、9發揮長處、9白補缺數、水元素代表水晶。' },
+  { id: 'c9', name: '藍紋瑪瑙', nums: [2,5], element: '水', cat: '改善缺點', desc: '2改善缺點、5發揮長處、5藍補缺數。' },
+  { id: 'c10', name: '葡萄石', nums: [2,4,7], element: '木', cat: '改善缺點', desc: '2/7改善缺點、4綠補缺數。' },
+  { id: 'c11', name: '祖母綠', nums: [2,4,5,6,9], element: '木', cat: '整體療癒', desc: '2/6改善缺點、5/9整體療癒、4綠補缺數。' },
+  { id: 'c12', name: '東陵玉', nums: [2,4,6], element: '木', cat: '整體療癒', desc: '2發揮長處、4整體療癒、6改善缺點、4綠補缺數。' },
+  { id: 'c13', name: '黃虎眼', nums: [2,3,4,5,9], element: '土', cat: '整體療癒', desc: '2整體療癒、4發揮長處、2橙/3/9黃補缺數。' },
+  { id: 'c14', name: '蘇打石', nums: [3,5], element: '水', cat: '發揮長處', desc: '3/5發揮長處、水元素代表水晶。' },
+  { id: 'c15', name: '石榴石', nums: [1,4], element: '火', cat: '整體療癒', desc: '1發揮長處、4整體療癒、水瓶座水晶。' },
+  { id: 'c16', name: '天河石', nums: [4,5], element: '水', cat: '整體療癒', desc: '5整體療癒、4綠補缺數、風元素代表水晶。' },
+  { id: 'c17', name: '天青石', nums: [6,8], element: '水', cat: '整體療癒', desc: '6/8整體療癒、風元素代表水晶。' },
+  { id: 'c18', name: '白水晶', nums: [7,8,9], element: '金', cat: '整體療癒', desc: '7發揮長處、8整體療癒、9改善缺點、金屬性同屬性水晶。' },
+  { id: 'c19', name: '紫鋰輝', nums: [7,9], element: '火', cat: '改善缺點', desc: '7整體療癒、9改善缺點、7紫補缺數。' },
+  { id: 'c20', name: '黑碧璽', nums: [8], element: '水', cat: '發揮長處', desc: '8發揮長處，強化領導力與務實執行。' },
+  { id: 'c21', name: '紫龍晶', nums: [7,9], element: '火', cat: '發揮長處', desc: '9發揮長處、7紫補缺數。' },
+  { id: 'c22', name: '鋰雲母', nums: [7,9], element: '水', cat: '改善缺點', desc: '9改善缺點、7紫補缺數。' },
+  { id: 'c23', name: '藍晶石', nums: [6,8], element: '水', cat: '整體療癒', desc: '8整體療癒、6靛補缺數、木之相生水屬性水晶。' },
+  { id: 'c24', name: '太陽石', nums: [2,8], element: '火', cat: '補空缺數', desc: '2橙/8金補缺數、土之同屬性、火元素代表水晶。' },
+  { id: 'c25', name: '珊瑚', nums: [1,3], element: '火', cat: '補空缺數', desc: '1紅補缺數、雙魚座對應水晶。' },
+  { id: 'c26', name: '琥珀', nums: [3,6,9], element: '土', cat: '整體療癒', desc: '6整體療癒、3/9黃補缺數、火屬性同屬性水晶。' },
+  { id: 'c27', name: '海藍寶', nums: [5], element: '水', cat: '補空缺數', desc: '5藍補缺數、木之相生水屬性、水元素代表水晶。' },
+  { id: 'c28', name: '青金石', nums: [6,7], element: '水', cat: '補空缺數', desc: '6靛補缺數、天秤座對應水晶、水屬性同屬性水晶。' },
+  { id: 'c29', name: '薔薇輝石', nums: [8], element: '火', cat: '改善缺點', desc: '8改善缺點、8粉補缺數。' },
+  { id: 'c30', name: '透石膏', nums: [9], element: '金', cat: '補空缺數', desc: '9白補缺數、水之相生金屬性水晶。' }
 ];
 
 const LINES = [
@@ -954,8 +1016,15 @@ function getZodiac(m, d) {
   }
   return ZODIACS[0];
 }
+function calcNameNumber(raw) {
+  const clean = raw.toUpperCase().replace(/[^A-Z]/g, '');
+  if (!clean) return null;
+  const values = clean.split('').map(ch => PYTHAGORAS_MAP[ch] || 0);
+  const sum = values.reduce((a, b) => a + b, 0);
+  const single = reduceToSingle(sum);
+  return { raw: raw.trim().toUpperCase(), clean, values, sum, single };
+}
 
-// 計算主流程
 function calculate() {
   const y = Number(document.getElementById('inYear').value);
   const m = Number(document.getElementById('inMonth').value);
@@ -966,6 +1035,7 @@ function calculate() {
   }
   const applyBday = document.getElementById('applyBirthday').checked;
   const pYearTarget = Number(document.getElementById('personalYearSelect').value);
+  const nameInfo = calcNameNumber(document.getElementById('inName').value);
 
   const innateStr = `${y}${String(m).padStart(2,'0')}${String(d).padStart(2,'0')}`;
   const innateNums = innateStr.split('').map(Number).filter(n => n > 0);
@@ -973,7 +1043,7 @@ function calculate() {
 
   let lifePath = totalSum;
   let masterLabel = '';
-  if ([11, 22, 33].includes(totalSum)) {
+  if ([11, 22, 33, 44].includes(totalSum)) {
     masterLabel = `${totalSum}/${reduceToSingle(totalSum)}`;
   }
   while (lifePath > 9) {
@@ -997,15 +1067,13 @@ function calculate() {
 
   const missing = Object.keys(counts).map(Number).filter(n => counts[n] === 0);
   const elements = { '木':0, '火':0, '土':0, '金':0, '水':0 };
-  for (let n = 1; n <= 9; n++) {
-    elements[NUM_DATA[n].element] += counts[n];
-  }
+  for (let n = 1; n <= 9; n++) elements[NUM_DATA[n].element] += counts[n];
   const weakElements = Object.keys(elements).filter(e => elements[e] === 0 || elements[e] === Math.min(...Object.values(elements)));
 
   currentResult = {
     y, m, d, applyBday, totalSum, lifePath, masterLabel,
     talentDigits, birthdayNum, zodiac, pYearTarget, personalYear,
-    counts, missing, elements, weakElements
+    counts, missing, elements, weakElements, nameInfo
   };
 
   renderResult();
@@ -1014,30 +1082,44 @@ function calculate() {
 
 function renderResult() {
   const r = currentResult;
-  const lpDisplay = r.masterLabel ? `${r.masterLabel}` : `${r.lifePath}`;
-  document.getElementById('coreSummary').innerHTML = `
+  const lpDisplay = r.masterLabel ? r.masterLabel : `${r.lifePath}`;
+  let summaryHtml = `
     <div class="stat-box"><div class="k">主命數</div><div class="v">${lpDisplay}</div><div class="sub">${NUM_DATA[r.lifePath].element}行</div></div>
     <div class="stat-box"><div class="k">後天／天賦數</div><div class="v">${r.totalSum}</div><div class="sub">${r.talentDigits.join(' · ')}</div></div>
     <div class="stat-box"><div class="k">生日數</div><div class="v">${r.birthdayNum}</div><div class="sub">${r.applyBday ? '已入格' : '未入格'}</div></div>
-    <div class="stat-box"><div class="k">星座數</div><div class="v">${r.zodiac.num}</div><div class="sub">${r.zodiac.name}（${r.zodiac.crystal}）</div></div>
+    <div class="stat-box"><div class="k">星座數（${r.zodiac.raw}）</div><div class="v">${r.zodiac.num}</div><div class="sub">${r.zodiac.name}（${r.zodiac.crystal}）</div></div>
     <div class="stat-box"><div class="k">${r.pYearTarget} 個人流年</div><div class="v">${r.personalYear}</div><div class="sub">${NUM_DATA[r.personalYear].name.split('｜')[1]}</div></div>
   `;
+  if (r.nameInfo) {
+    summaryHtml += `<div class="stat-box"><div class="k">顯示數（名字數）</div><div class="v">${r.nameInfo.single}</div><div class="sub">總和 ${r.nameInfo.sum}</div></div>`;
+  }
+  document.getElementById('coreSummary').innerHTML = summaryHtml;
+
+  const nameDetailEl = document.getElementById('nameCalcDetail');
+  if (r.nameInfo) {
+    nameDetailEl.classList.remove('hidden');
+    nameDetailEl.innerHTML = `
+      <div class="note-title">畢達哥拉斯顯示數計算明細（P.55）</div>
+      <div class="note-item">• 姓名：<strong>${r.nameInfo.raw}</strong></div>
+      <div class="note-item">• 字母換算：${r.nameInfo.values.join(' + ')} = <strong>${r.nameInfo.sum}</strong> → <strong>${r.nameInfo.single}</strong></div>
+    `;
+  } else {
+    nameDetailEl.classList.add('hidden');
+  }
 
   renderGridSvg(r.counts);
 
-  // 圈數過多提醒
   const overflows = [];
   for (let n = 1; n <= 9; n++) {
     if (r.counts[n] >= 4) {
       const next = n === 9 ? 1 : n + 1;
-      overflows.push(`<span class="pill note">數字 ${n} 有 ${r.counts[n]} 圈 → 能量易溢位至「${next}」</span>`);
+      overflows.push(`<div class="overflow-item warn">數字 ${n} 有 ${r.counts[n]} 圈（4–5 個負面傾向加重）→ 能量易跑到「${next}」</div>`);
+    } else if (r.counts[n] === 3) {
+      overflows.push(`<div class="overflow-item">數字 ${n} 有 ${r.counts[n]} 圈（超過 2 個：優缺點皆明顯）</div>`);
     }
   }
-  document.getElementById('overflowNotes').innerHTML = overflows.length
-    ? `<div class="overflow-list">${overflows.map(t => `<div class="overflow-item">${t.replace(/<[^>]+>/g,'')}</div>`).join('')}</div>`
-    : '';
+  document.getElementById('overflowNotes').innerHTML = overflows.length ? `<div class="overflow-list">${overflows.join('')}</div>` : '';
 
-  // 五行條
   const colors = { '木':'var(--wood)', '火':'var(--fire)', '土':'var(--earth)', '金':'var(--metal)', '水':'var(--water)' };
   const maxEl = Math.max(...Object.values(r.elements), 1);
   document.getElementById('elementBars').innerHTML = Object.entries(r.elements).map(([el, val]) => `
@@ -1048,18 +1130,15 @@ function renderResult() {
     </div>
   `).join('');
 
-  // 缺數
   document.getElementById('missingSummary').innerHTML = r.missing.length
-    ? `<div class="miss-grid">${r.missing.map(n => `<div class="miss-card">缺 ${n}｜${NUM_DATA[n].element}行</div>`).join('')}</div>`
+    ? `<div class="miss-grid">${r.missing.map(n => `<div class="miss-card">缺 ${n}｜${NUM_DATA[n].element}行（${NUM_DATA[n].missingColor}）</div>`).join('')}</div>`
     : '<span class="ok-card">✓ 1–9 數字齊全，無空缺數</span>';
 
-  // 連線（每條獨立一排）
   const activeLines = LINES.filter(l => l.nums.every(n => r.counts[n] > 0));
   document.getElementById('lineAnalysis').innerHTML = activeLines.length
     ? `<div class="line-list">${activeLines.map(l => `<div class="line-item"><span class="line-badge ${l.type==='主線' ? 'main' : 'sub'}">${l.type}</span><strong>${l.name}</strong></div>`).join('')}</div>`
     : '<span class="muted">目前無完整主副連線。</span>';
 
-  // 1-9 詳細解析（每項獨立一排、對齊易讀）
   document.getElementById('numberDetails').innerHTML = [1,2,3,4,5,6,7,8,9].map(n => {
     const info = NUM_DATA[n];
     const cnt = r.counts[n];
@@ -1068,39 +1147,42 @@ function renderResult() {
       <div class="num-detail ${isMiss ? 'missing' : ''}">
         <div class="detail-header">
           <strong style="font-size:16px;">${info.name}</strong>
-          <span class="pill ${isMiss ? 'miss' : ''}">${isMiss ? '空缺數' : `${cnt} 圈`} · ${info.element}行</span>
+          <span class="pill ${isMiss ? 'miss' : ''}">${isMiss ? '空缺數' : `${cnt} 圈`} · ${info.element}行 · ${info.chakra}</span>
         </div>
         <div class="detail-row">
-          <span class="detail-label good">長處</span>
-          <span>${info.strengths}</span>
+          <span class="detail-label good">核心涵義</span>
+          <span>${info.core}</span>
         </div>
         <div class="detail-row">
-          <span class="detail-label warn">缺點提醒</span>
-          <span>${info.weaknesses}</span>
+          <span class="detail-label warn">空缺提醒</span>
+          <span>${info.missingHint}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label info">適合職業</span>
+          <span>${info.career}</span>
         </div>
         <div class="crystal-box">
           <div class="crystal-row">
             <span class="crystal-tag">整體療癒</span>
-            <div class="crystal-list">${info.crystals.overall.map(c => `<span class="crystal-chip">${c}</span>`).join('')}</div>
+            <div>${info.crystals.overall.map(c => `<span class="crystal-chip">${c}</span>`).join('')}</div>
           </div>
           <div class="crystal-row">
             <span class="crystal-tag">發揮長處</span>
-            <div class="crystal-list">${info.crystals.strength.map(c => `<span class="crystal-chip">${c}</span>`).join('')}</div>
+            <div>${info.crystals.strength.map(c => `<span class="crystal-chip">${c}</span>`).join('')}</div>
           </div>
           <div class="crystal-row">
             <span class="crystal-tag">改善缺點</span>
-            <div class="crystal-list">${info.crystals.improve.map(c => `<span class="crystal-chip">${c}</span>`).join('')}</div>
+            <div>${info.crystals.improve.map(c => `<span class="crystal-chip">${c}</span>`).join('')}</div>
           </div>
         </div>
         <div class="note-box">
-          <div class="note-title">重點筆記</div>
-          ${info.note.replace(/^手寫筆記：/, '').split('｜').map(s => `<div class="note-item">• ${s.trim()}</div>`).join('')}
+          <div class="note-title">手寫筆記與重點</div>
+          ${info.note.split('｜').map(s => `<div class="note-item">• ${s.trim()}</div>`).join('')}
         </div>
       </div>
     `;
   }).join('');
 
-  // 補空缺數配色表（水晶分開標籤化）
   document.querySelector('#missingColorTable tbody').innerHTML = [1,2,3,4,5,6,7,8,9].map(n => `
     <tr>
       <td style="white-space:nowrap;"><strong>${n}</strong> ${r.missing.includes(n) ? '<span class="pill miss">缺</span>' : ''}</td>
@@ -1123,7 +1205,6 @@ function renderGridSvg(counts) {
   svg += `<line x1="200" y1="5" x2="200" y2="295" stroke="#EAE5DD" stroke-width="1.5"/>`;
   svg += `<line x1="5" y1="100" x2="295" y2="100" stroke="#EAE5DD" stroke-width="1.5"/>`;
   svg += `<line x1="5" y1="200" x2="295" y2="200" stroke="#EAE5DD" stroke-width="1.5"/>`;
-
   LINES.forEach(l => {
     if (l.nums.every(n => counts[n] > 0)) {
       const [x1,y1] = pos[l.nums[0]];
@@ -1131,7 +1212,6 @@ function renderGridSvg(counts) {
       svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${l.type==='主線' ? '#B07D62' : '#8C7A6B'}" stroke-width="${l.type==='主線' ? 4 : 2.5}" stroke-dasharray="${l.type==='副線' ? '6,4' : ''}" opacity="0.55" stroke-linecap="round"/>`;
     }
   });
-
   for (let n = 1; n <= 9; n++) {
     const [cx, cy] = pos[n];
     const cnt = counts[n];
@@ -1150,7 +1230,6 @@ function drawClientCard() {
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = '#FAF8F5';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-
   ctx.strokeStyle = '#EAE5DD';
   ctx.lineWidth = 4;
   ctx.strokeRect(28, 28, canvas.width - 56, canvas.height - 56);
@@ -1169,7 +1248,7 @@ function drawClientCard() {
   ctx.fillStyle = '#8C7A6B';
   ctx.fillText(`${client ? client + ' · ' : ''}${r.y} / ${r.m} / ${r.d}`, canvas.width / 2, 198);
 
-  let yPos = 268;
+  let yPos = 264;
   ctx.textAlign = 'left';
   const drawBox = (title, lines) => {
     ctx.fillStyle = '#FFFFFF';
@@ -1182,22 +1261,22 @@ function drawClientCard() {
     ctx.fillText(title, 88, yPos + 34);
     ctx.fillStyle = '#3A352F';
     ctx.font = '22px sans-serif';
-    lines.forEach((line, idx) => {
-      ctx.fillText(line, 88, yPos + 70 + idx * 36);
-    });
+    lines.forEach((line, idx) => ctx.fillText(line, 88, yPos + 70 + idx * 36));
     yPos += 68 + lines.length * 36;
   };
 
   if (document.getElementById('chkShowCore').checked) {
-    drawBox('核心數字', [
+    const lines = [
       `主命數：${r.masterLabel || r.lifePath}（${NUM_DATA[r.lifePath].element}行）`,
       `後天／天賦數：${r.totalSum}（${r.talentDigits.join(' · ')}）`,
       `生日數：${r.birthdayNum}`
-    ]);
+    ];
+    if (r.nameInfo) lines.push(`顯示數（名字數）：${r.nameInfo.single}（總和 ${r.nameInfo.sum}）`);
+    drawBox('核心數字', lines);
   }
   if (document.getElementById('chkShowZodiac').checked) {
-    drawBox('太陽星座數', [
-      `${r.zodiac.name} · 星座數 ${r.zodiac.num}（${r.zodiac.element}）`,
+    drawBox('太陽星座數（P.54）', [
+      `${r.zodiac.name} · 星座數 ${r.zodiac.raw}（${r.zodiac.element}）`,
       `推薦水晶：${r.zodiac.crystal}`
     ]);
   }
@@ -1221,6 +1300,40 @@ function drawClientCard() {
   ctx.fillStyle = '#7C7368';
   ctx.font = '20px sans-serif';
   ctx.fillText(document.getElementById('cardBrand').value || '自然能量療法筆記', canvas.width / 2, canvas.height - 62);
+}
+
+// 渲染教材手冊分頁
+function renderHandbook() {
+  document.getElementById('fiveElementsTable').innerHTML = FIVE_ELEMENTS_DATA.map(r => `
+    <tr>
+      <td><strong>${r.el}</strong></td>
+      <td style="white-space:nowrap;">${r.color}</td>
+      <td style="white-space:nowrap;">${r.zodiac}</td>
+      <td>${r.same.split('、').map(c => `<span class="crystal-chip">${c}</span>`).join('')}</td>
+      <td>${r.gen}</td>
+    </tr>
+  `).join('');
+
+  document.getElementById('fourElementsList').innerHTML = FOUR_ELEMENTS_DATA.map(el => `
+    <div class="num-detail" style="margin-bottom:10px;">
+      <div class="detail-header" style="margin-bottom:8px;padding-bottom:6px;">
+        <strong>${el.name}</strong>
+        <span class="pill">${el.signs}</span>
+      </div>
+      <div class="detail-row"><span class="detail-label info">象徵</span><span>${el.meaning}</span></div>
+      <div class="detail-row" style="margin-bottom:0;"><span class="detail-label">代表水晶</span><div>${el.crystals.split('、').map(c => `<span class="crystal-chip">${c}</span>`).join('')}</div></div>
+    </div>
+  `).join('');
+
+  document.getElementById('crystalBenefitsGrid').innerHTML = CRYSTAL_BENEFITS.map(b => `<div class="benefit-item">${b}</div>`).join('');
+
+  document.getElementById('handNotesTable').innerHTML = HAND_NOTES.map(([p, topic, txt]) => `
+    <tr>
+      <td style="white-space:nowrap;"><strong>${p}</strong></td>
+      <td style="white-space:nowrap;">${topic}</td>
+      <td>${txt}</td>
+    </tr>
+  `).join('');
 }
 
 // 速查器
@@ -1268,14 +1381,13 @@ function renderSearchResults() {
       <td style="white-space:nowrap;">${c.nums.map(n => `<span class="pill" style="margin:0 2px 0 0;">${n}</span>`).join('')}</td>
       <td style="white-space:nowrap;">${c.element}</td>
       <td>
-        <div class="search-meta"><span class="line-badge sub">${c.cat}</span></div>
+        <div style="margin-bottom:4px;"><span class="line-badge sub">${c.cat}</span></div>
         <div style="font-size:13px;line-height:1.5;">${c.desc}</div>
       </td>
     </tr>
   `).join('') || '<tr><td colspan="4" class="muted">沒有符合條件的水晶</td></tr>';
 }
 
-// 後台管理
 function renderDbTable() {
   const kw = document.getElementById('dbSearch').value.trim().toLowerCase();
   const rows = crystalDb.filter(c =>
@@ -1312,12 +1424,11 @@ window.deleteCrystal = function(id) {
   showToast('已刪除水晶資料');
 };
 
-// 事件綁定
 document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    ['calc','search','db'].forEach(t => {
+    ['calc','handbook','search','db'].forEach(t => {
       document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== btn.dataset.tab);
     });
   });
@@ -1341,15 +1452,11 @@ document.getElementById('btnModeClient').addEventListener('click', () => {
   drawClientCard();
 });
 
-document.getElementById('btnGenCard').addEventListener('click', () => {
-  drawClientCard();
-  showToast('已更新客戶小卡預覽');
-});
+document.getElementById('btnGenCard').addEventListener('click', () => { drawClientCard(); showToast('已更新客戶小卡預覽'); });
 document.getElementById('btnDownloadCard').addEventListener('click', () => {
-  const canvas = document.getElementById('reportCanvas');
   const link = document.createElement('a');
   link.download = 'numerology-report.png';
-  link.href = canvas.toDataURL('image/png');
+  link.href = document.getElementById('reportCanvas').toDataURL('image/png');
   link.click();
 });
 
@@ -1379,8 +1486,7 @@ document.getElementById('btnSaveDb').addEventListener('click', () => {
   if (!name) { showToast('請輸入水晶名稱'); return; }
   const nums = document.getElementById('dbNums').value.split(',').map(s => Number(s.trim())).filter(n => n >= 1 && n <= 9);
   const item = {
-    id,
-    name,
+    id, name,
     element: document.getElementById('dbElement').value,
     nums,
     cat: document.getElementById('dbCat').value.trim() || '自訂',
@@ -1414,11 +1520,7 @@ document.getElementById('importJsonFile').addEventListener('change', ev => {
   reader.onload = () => {
     try {
       const parsed = JSON.parse(reader.result);
-      if (Array.isArray(parsed)) {
-        crystalDb = parsed;
-        saveDb();
-        showToast('JSON 匯入成功');
-      }
+      if (Array.isArray(parsed)) { crystalDb = parsed; saveDb(); showToast('JSON 匯入成功'); }
     } catch (e) { showToast('JSON 格式錯誤'); }
   };
   reader.readAsText(file);
@@ -1430,6 +1532,7 @@ document.getElementById('btnRestoreDefault').addEventListener('click', () => {
 });
 
 initSearchChips();
+renderHandbook();
 renderSearchResults();
 renderDbTable();
 </script>
