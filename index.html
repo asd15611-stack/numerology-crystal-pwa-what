@@ -8,6 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="靈數水晶" />
   <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <title>生命靈數與水晶計算器</title>
   <style>
     :root {
@@ -72,18 +73,17 @@
       -webkit-overflow-scrolling: touch;
     }
     .tab-btn {
-      flex: 1;
-      min-width: 110px;
-      min-height: 44px;
+      flex: 1 1 auto;
+      min-height: 42px;
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 500;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
-      padding: 8px 14px;
+      padding: 8px 10px;
       transition: all 0.2s ease;
     }
     .tab-btn.active {
@@ -115,7 +115,7 @@
     }
     .grid-inputs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: 1.35fr 1fr 1fr;
       gap: 10px;
       margin-bottom: 12px;
     }
@@ -313,8 +313,8 @@
 
   <nav class="tabs" role="tablist">
     <button class="tab-btn active" data-tab="calc">命盤計算</button>
-    <button class="tab-btn" data-tab="search">缺數／五行水晶速查</button>
-    <button class="tab-btn" data-tab="db">水晶資料庫後台</button>
+    <button class="tab-btn" data-tab="search">缺數／五行速查</button>
+    <button class="tab-btn" data-tab="db">水晶資料庫</button>
   </nav>
 
   <!-- 分頁 1：命盤計算 -->
@@ -324,7 +324,7 @@
       <div class="grid-inputs">
         <div>
           <label for="inYear">西元年 YYYY</label>
-          <input type="number" id="inYear" min="1900" max="2100" placeholder="例如 1990" />
+          <input type="number" id="inYear" min="1900" max="2100" placeholder="如 1990" />
         </div>
         <div>
           <label for="inMonth">月 MM</label>
@@ -1233,6 +1233,13 @@ document.getElementById('btnRestoreDefault').addEventListener('click', () => {
 initSearchChips();
 renderSearchResults();
 renderDbTable();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
 </script>
 </body>
 </html>

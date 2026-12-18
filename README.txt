@@ -1,7 +1,11 @@
-# 生命靈數與水晶計算器 (PWA 離線版)
+# 生命靈數與水晶計算器 (PWA 完整可安裝版 v2)
 
-## 部署到 GitHub Pages 步驟
-1. 將壓縮包解壓縮，取得 `index.html` 與 `manifest.json`。
-2. 到 GitHub 建立一個新的 Public Repository，將這兩個檔案上傳至根目錄。
-3. 進入 **Settings → Pages → Build and deployment**，Branch 選擇 `main` / `/ (root)` 後按 **Save**。
-4. 等待 1–2 分鐘取得網址，用手機 Chrome 開啟該網址，點選右上角 **「⋮」→「安裝應用程式」** 即可安裝到手機桌面。
+## 覆蓋上傳到 GitHub 步驟
+1. 解壓縮後，將以下 5 個檔案全部上傳到同一個 GitHub Repository 根目錄（覆蓋舊檔）：
+   - `index.html`
+   - `manifest.json`
+   - `sw.js`
+   - `icon-192.png`
+   - `icon-512.png`
+2. 等待 GitHub Pages 更新約 1–2 分鐘。
+3. 用手機 Chrome 開啟網址並**重新整理**，點選右上角「⋮」→「安裝應用程式」，即可安裝為獨立 App。
