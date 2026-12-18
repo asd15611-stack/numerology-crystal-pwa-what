@@ -1,0 +1,9 @@
+{
+  "name": "生命靈數與水晶計算器",
+  "short_name": "靈數水晶",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF8F5",
+  "theme_color": "#FAF8F5",
+  "orientation": "portrait"
+}

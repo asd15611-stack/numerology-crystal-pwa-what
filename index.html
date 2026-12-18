@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FAF8F5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="靈數水晶" />
+  <link rel="manifest" href="manifest.json" />
+  <title>生命靈數與水晶計算器</title>
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --card: #FFFFFF;
+      --border: #EAE5DD;
+      --text: #3A352F;
+      --muted: #7C7368;
+      --accent: #8C7A6B;
+      --accent-soft: #F2EDE6;
+      --sage: #6E8275;
+      --terra: #B07D62;
+      --slate: #6B7B8C;
+      --wood: #6E8A6E;
+      --fire: #C07462;
+      --earth: #B89B6A;
+      --metal: #8E9599;
+      --water: #668399;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(58, 53, 47, 0.04);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header {
+      text-align: center;
+      padding: 20px 12px 16px;
+    }
+    header .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    header h1 {
+      font-size: 26px;
+      font-weight: 600;
+      margin: 0 0 8px;
+      letter-spacing: 0.04em;
+    }
+    header p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--accent-soft);
+      padding: 6px;
+      border-radius: 999px;
+      margin: 16px auto 20px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 110px;
+      min-height: 44px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      padding: 8px 14px;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(58, 53, 47, 0.08);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 14px 0 8px;
+      color: var(--text);
+    }
+    .grid-inputs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input[type="number"], input[type="text"], select, textarea {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 15px;
+      background: #FCFBF9;
+      color: var(--text);
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      background: #FFFFFF;
+    }
+    .row-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--text);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .checkbox-label input { width: 18px; height: 18px; accent-color: var(--accent); }
+    .btn {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-primary { background: var(--accent); color: #FFFFFF; }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: var(--accent-soft); }
+    .btn-danger { background: #F5E6E4; color: #9E4A3E; }
+    .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-box .k { font-size: 11px; color: var(--muted); }
+    .stat-box .v { font-size: 22px; font-weight: 600; color: var(--text); margin-top: 2px; }
+    .stat-box .sub { font-size: 12px; color: var(--accent); margin-top: 2px; }
+    .mode-switch {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: var(--accent-soft);
+      color: var(--text);
+      margin: 2px 4px 2px 0;
+    }
+    .pill.miss { background: #F4E6E2; color: #944A3C; }
+    .pill.note { background: #EAEFE9; color: #4A6352; }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 720px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+    .grid-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .bar-label { width: 32px; font-weight: 600; }
+    .bar-track {
+      flex: 1;
+      height: 12px;
+      background: var(--accent-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 560px; }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 600; background: #FCFBF9; }
+    .num-detail {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #FCFBF9;
+    }
+    .num-detail.missing { border-left: 4px solid var(--terra); background: #FFFBF9; }
+    .crystal-cat { margin-top: 8px; font-size: 13px; }
+    .hand-note {
+      background: #F4F1E8;
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+      margin-top: 10px;
+      color: #4E463B;
+    }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .chip {
+      min-height: 38px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    canvas#reportCanvas {
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: block;
+      margin: 12px auto;
+      background: #FAF8F5;
+    }
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #3A352F;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; }
+    .muted { color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="eyebrow">NUMEROLOGY &amp; CRYSTAL JOURNAL</div>
+    <h1>生命靈數與水晶計算器</h1>
+    <p>依《澳洲自然能量療法學院》教材與手寫筆記建置 · 離線單檔 PWA 版</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="calc">命盤計算</button>
+    <button class="tab-btn" data-tab="search">缺數／五行水晶速查</button>
+    <button class="tab-btn" data-tab="db">水晶資料庫後台</button>
+  </nav>
+
+  <!-- 分頁 1：命盤計算 -->
+  <section id="tab-calc">
+    <div class="card">
+      <h2>輸入出生日期</h2>
+      <div class="grid-inputs">
+        <div>
+          <label for="inYear">西元年 YYYY</label>
+          <input type="number" id="inYear" min="1900" max="2100" placeholder="例如 1990" />
+        </div>
+        <div>
+          <label for="inMonth">月 MM</label>
+          <input type="number" id="inMonth" min="1" max="12" placeholder="1 - 12" />
+        </div>
+        <div>
+          <label for="inDay">日 DD</label>
+          <input type="number" id="inDay" min="1" max="31" placeholder="1 - 31" />
+        </div>
+      </div>
+      <div class="row-options">
+        <label class="checkbox-label">
+          <input type="checkbox" id="applyBirthday" checked />
+          套用生日數進九宮格
+        </label>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <label for="personalYearSelect" style="margin:0;">個人流年：</label>
+          <select id="personalYearSelect" style="width:auto;min-height:40px;">
+            <option value="2024">2024</option>
+            <option value="2025">2025</option>
+            <option value="2026" selected>2026</option>
+            <option value="2027">2027</option>
+            <option value="2028">2028</option>
+            <option value="2029">2029</option>
+            <option value="2030">2030</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="btnCalc" style="width:100%;">開始計算命盤</button>
+    </div>
+
+    <div id="resultArea" class="hidden">
+      <div class="mode-switch">
+        <button class="btn btn-primary" id="btnModePro" style="flex:1;">完整版｜專業解析</button>
+        <button class="btn btn-outline" id="btnModeClient" style="flex:1;">精簡版｜客戶報告</button>
+      </div>
+
+      <!-- 核心數字摘要 -->
+      <div class="card">
+        <h2>核心數字總覽</h2>
+        <div class="summary-grid" id="coreSummary"></div>
+      </div>
+
+      <!-- 專業解析視圖 -->
+      <div id="proView">
+        <div class="two-col">
+          <div class="card grid-wrap">
+            <h2 style="width:100%;">東方生命靈數九宮格</h2>
+            <svg id="gridSvg" viewBox="0 0 300 300" width="270" height="270" aria-label="生命靈數九宮格"></svg>
+            <div id="overflowNotes" style="width:100%;margin-top:8px;"></div>
+            <div class="hand-note" style="width:100%;">
+              <strong>手寫規則提醒：</strong>圈數過多，會跑到下一個數字！（例：1 很多 4、5 圈會變成 2）
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>五行能量分布</h2>
+            <div id="elementBars"></div>
+            <h3>空缺數與弱勢提醒</h3>
+            <div id="missingSummary"></div>
+            <h3>九宮格連線分析</h3>
+            <div id="lineAnalysis" class="muted"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>1–9 數字解析、手寫筆記與專屬水晶</h2>
+          <div id="numberDetails"></div>
+        </div>
+
+        <div class="card">
+          <h2>補空缺數水晶配色表（第 55 頁）</h2>
+          <div class="table-wrap">
+            <table id="missingColorTable">
+              <thead>
+                <tr>
+                  <th>數字</th>
+                  <th>對應色彩</th>
+                  <th>推薦水晶</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 精簡版：客戶報告與小卡 -->
+      <div id="clientView" class="hidden">
+        <div class="card">
+          <h2>自訂客戶報告小卡</h2>
+          <div class="two-col">
+            <div>
+              <label for="cardTitle">報告標題</label>
+              <input type="text" id="cardTitle" value="專屬生命靈數能量卡" />
+            </div>
+            <div>
+              <label for="cardClient">客戶稱呼</label>
+              <input type="text" id="cardClient" placeholder="例如：王小姐" />
+            </div>
+          </div>
+          <div style="margin-top:10px;">
+            <label for="cardBrand">品牌／療癒師簽名</label>
+            <input type="text" id="cardBrand" value="自然能量療法筆記" />
+          </div>
+          <div class="row-options" style="margin-top:10px;">
+            <label class="checkbox-label"><input type="checkbox" id="chkShowCore" checked />主命／天賦／生日數</label>
+            <label class="checkbox-label"><input type="checkbox" id="chkShowZodiac" checked />星座數與水晶</label>
+            <label class="checkbox-label"><input type="checkbox" id="chkShowMissing" checked />空缺數與推薦水晶</label>
+            <label class="checkbox-label"><input type="checkbox" id="chkShowYear" checked />個人流年</label>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-primary" id="btnGenCard">生成／更新預覽小卡</button>
+            <button class="btn btn-outline" id="btnDownloadCard">下載 PNG 小卡</button>
+          </div>
+          <canvas id="reportCanvas" width="720" height="960"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 分頁 2：缺數／五行水晶速查 -->
+  <section id="tab-search" class="hidden">
+    <div class="card">
+      <h2>缺數／五行水晶速查器</h2>
+      <p class="muted">勾選想查詢的數字或五行，系統將自動從水晶資料庫中篩選並排序。</p>
+      <div style="margin:10px 0 14px;">
+        <button class="btn btn-outline btn-sm" id="btnImportCurrentMissing">一鍵帶入目前生日缺數與弱勢五行</button>
+        <button class="btn btn-outline btn-sm" id="btnClearFilter">清除條件</button>
+        <button class="btn btn-primary btn-sm" id="btnCopySearch">複製速查結果</button>
+      </div>
+      <h3>依缺數（1–9）</h3>
+      <div class="chip-group" id="searchNums"></div>
+      <h3>依五行（木／火／土／金／水）</h3>
+      <div class="chip-group" id="searchElements"></div>
+    </div>
+    <div class="card">
+      <h2>速查結果（<span id="searchCount">0</span> 筆）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>水晶名稱</th>
+              <th>對應數字</th>
+              <th>五行</th>
+              <th>分類／功能</th>
+            </tr>
+          </thead>
+          <tbody id="searchResults"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 分頁 3：水晶資料庫後台 -->
+  <section id="tab-db" class="hidden">
+    <div class="card">
+      <h2>新增／編輯水晶資料</h2>
+      <input type="hidden" id="editId" />
+      <div class="two-col">
+        <div>
+          <label for="dbName">水晶名稱</label>
+          <input type="text" id="dbName" placeholder="例如：紫水晶" />
+        </div>
+        <div>
+          <label for="dbElement">五行屬性</label>
+          <select id="dbElement">
+            <option value="木">木</option>
+            <option value="火">火</option>
+            <option value="土">土</option>
+            <option value="金">金</option>
+            <option value="水">水</option>
+          </select>
+        </div>
+      </div>
+      <div class="two-col" style="margin-top:10px;">
+        <div>
+          <label for="dbNums">對應數字（逗號分隔，如 2,7,9）</label>
+          <input type="text" id="dbNums" placeholder="1,3,8" />
+        </div>
+        <div>
+          <label for="dbCat">分類標籤</label>
+          <input type="text" id="dbCat" placeholder="整體療癒／發揮長處／改善缺點" />
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <label for="dbDesc">能量與功能說明</label>
+        <textarea id="dbDesc" rows="2" placeholder="輸入療癒重點或手寫備註"></textarea>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="btnSaveDb">儲存水晶</button>
+        <button class="btn btn-outline" id="btnResetForm">清空表單</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>本地資料庫管理（localStorage）</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+        <input type="text" id="dbSearch" placeholder="搜尋水晶名稱、功能或數字..." style="flex:1;min-width:180px;" />
+        <button class="btn btn-outline btn-sm" id="btnExportJson">匯出 JSON 備份</button>
+        <label class="btn btn-outline btn-sm" style="display:inline-flex;align-items:center;cursor:pointer;margin:0;">
+          匯入 JSON
+          <input type="file" id="importJsonFile" accept=".json" style="display:none;" />
+        </label>
+        <button class="btn btn-danger btn-sm" id="btnRestoreDefault">恢復系統預設</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>名稱</th>
+              <th>數字</th>
+              <th>五行</th>
+              <th>分類</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="dbTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'numerology_crystal_db_v1';
+
+const NUM_DATA = {
+  1: {
+    name: '數字 1｜開創與獨立',
+    element: '木',
+    strengths: '勇於創新、具備強大領導力、思維獨立、執行力強、自立自強。',
+    weaknesses: '固執己見、自我中心、性格急躁、過度自信、想控制一切。',
+    note: '手寫筆記：愛面子：1, 3, 8 ｜ 身體對應：手、腳有關 ｜ 修頁課（修功課）｜ 紅瑪瑙旁註記「紅曜石」。',
+    crystals: {
+      overall: ['紅寶石', '黑曜石', '紅瑪瑙（手寫註記：紅曜石）'],
+      strength: ['鈦晶', '金色托帕石', '石榴石'],
+      improve: ['黃水晶', '紫水晶', '粉晶']
+    },
+    missingColor: '紅色／黑色',
+    missingCrystals: '紅寶石、黑曜石、紅瑪瑙、石榴石'
+  },
+  2: {
+    name: '數字 2｜平衡與合作',
+    element: '水',
+    strengths: '重視合作、洞察力強、善解人意、穩重可靠、重視美感。',
+    weaknesses: '過於重視形式、易受他人影響、缺乏主見、猶豫不決。',
+    note: '手寫筆記：身體對應「手、眼」｜ 修廣（修量）｜ 在意別人看法 ｜ 圈數過多會進位到下一個數字。',
+    crystals: {
+      overall: ['月光石', '黃鐵礦', '黃虎眼'],
+      strength: ['粉晶', '紫水晶', '東陵玉'],
+      improve: ['藍紋瑪瑙', '葡萄石', '祖母綠']
+    },
+    missingColor: '粉色／白色／藍色',
+    missingCrystals: '月光石、粉晶、藍紋瑪瑙、白水晶'
+  },
+  3: {
+    name: '數字 3｜創造與表達',
+    element: '火',
+    strengths: '富有創造力、勇於創新、想像力豐富、表達力強、樂觀積極。',
+    weaknesses: '衝動躁進、任性自我、虛榮自負、三分鐘熱度、喜怒無常。',
+    note: '手寫筆記：愛面子：1, 3, 8 ｜ 對應「嘴／溝通」｜ 修高度。',
+    crystals: {
+      overall: ['黃水晶', '紅寶石', '藍托帕石'],
+      strength: ['紫黃晶', '蘇打石', '黃髮晶'],
+      improve: ['孔雀石', '黑曜石', '虎眼石']
+    },
+    missingColor: '黃色／橙色',
+    missingCrystals: '黃水晶、紫黃晶、虎眼石、橙方解石'
+  },
+  4: {
+    name: '數字 4｜穩定與實踐',
+    element: '土',
+    strengths: '認真負責、善於規劃、踏實可靠、注重細節、善於守財。',
+    weaknesses: '固執己見、排斥改變、缺乏靈活性、悲觀易緊張、過度自律。',
+    note: '手寫筆記：身體、大地之母、要多抱抱 ｜ 頁頂註記「44/8 大老闆」。',
+    crystals: {
+      overall: ['東陵玉', '樹枝瑪瑙', '石榴石'],
+      strength: ['黃虎眼', '綠拉長石', '鈦晶'],
+      improve: ['紅寶石', '黝簾石', '縞瑪瑙']
+    },
+    missingColor: '綠色／大地色',
+    missingCrystals: '東陵玉、綠幽靈、樹枝瑪瑙、黃虎眼'
+  },
+  5: {
+    name: '數字 5｜變化與自由',
+    element: '火',
+    strengths: '冒險創新、思維開放、靈活多變、熱情傳播力強、多才多藝。',
+    weaknesses: '難以專注、衝動盲動、輕易厭倦、缺乏自律、行為不可靠。',
+    note: '手寫筆記：對應「心」｜「5 太強 小心 說黑是黑 說白是白」。',
+    crystals: {
+      overall: ['天河石', '祖母綠', '紅寶石'],
+      strength: ['藍紋瑪瑙', '蘇打石', '黃水晶'],
+      improve: ['虎眼石', '水草瑪瑙', '黑曜石']
+    },
+    missingColor: '藍綠色／黃色',
+    missingCrystals: '天河石、蘇打石、水草瑪瑙、黃水晶'
+  },
+  6: {
+    name: '數字 6｜愛與和諧',
+    element: '土',
+    strengths: '關懷他人、同理心強、重視人際、無私奉獻、負責任。',
+    weaknesses: '過於理想化、情緒脆弱、過度體貼忽略自己、難做決定。',
+    note: '第 55 頁手寫姓名數範例：L Y U W A N R O N G = 51 → 5+1 = 6。',
+    crystals: {
+      overall: ['天青石', '鳳凰石', '琥珀'],
+      strength: ['摩根石', '粉晶', '綠瑪瑙'],
+      improve: ['東陵玉', '黑曜石', '祖母綠']
+    },
+    missingColor: '粉色／水藍色',
+    missingCrystals: '摩根石、粉晶、天青石、鳳凰石'
+  },
+  7: {
+    name: '數字 7｜真理與智慧',
+    element: '水',
+    strengths: '探究心強、邏輯思維優秀、學習能力強、重視本質、冷靜分析。',
+    weaknesses: '過於理性忽視情感、固執己見、過度苛刻、孤僻內向。',
+    note: '手寫筆記：第 31 頁右上角「2.7.9 紫水晶」。',
+    crystals: {
+      overall: ['紫水晶', '黃色托帕石', '紫鋰輝'],
+      strength: ['紫水晶', '藍虎眼', '白水晶'],
+      improve: ['橙色方解石', '葡萄石', '草莓晶']
+    },
+    missingColor: '紫色／藍色',
+    missingCrystals: '紫水晶、藍虎眼、白水晶、紫鋰輝'
+  },
+  8: {
+    name: '數字 8｜權力與豐盛',
+    element: '金',
+    strengths: '忠誠可靠、具企業家精神、組織力強、果斷執行、理財直覺佳。',
+    weaknesses: '過度重視物質、控制慾強、言語傷人、冷漠高傲、重結果。',
+    note: '手寫筆記：愛面子：1, 3, 8 ｜「44/8 大老闆」｜「粉、金水晶、白水晶、粉晶」。',
+    crystals: {
+      overall: ['白水晶', '天青石', '藍晶石'],
+      strength: ['黑碧璽', '黃水晶', '綠瑪瑙'],
+      improve: ['黑曜石', '薔薇輝石', '綠柱石']
+    },
+    missingColor: '金色／黑色／白色',
+    missingCrystals: '鈦晶、黃水晶、黑碧璽、黑曜石、白水晶'
+  },
+  9: {
+    name: '數字 9｜智慧與大愛',
+    element: '金',
+    strengths: '富有想像力、善良熱心、充滿正能量、追求真善美與靈性成長。',
+    weaknesses: '過於理想化、感性用事、過於天真、付出太多缺乏自我照顧。',
+    note: '手寫筆記：「智慧數」｜「2.7.9 紫水晶」｜ 缺點旁註記「逃避、不想面對現實」。',
+    crystals: {
+      overall: ['碧玉', '白松石', '祖母綠'],
+      strength: ['紫龍晶', '月光石', '蛋白石'],
+      improve: ['白水晶', '紫鋰輝', '鋰雲母']
+    },
+    missingColor: '紫色／白色／綠色',
+    missingCrystals: '紫龍晶、紫鋰輝、白松石、白水晶、鋰雲母'
+  }
+};
+
+const DEFAULT_CRYSTALS = [
+  { id: 'c1', name: '紅寶石', nums: [1,3,4,5], element: '火', cat: '整體療癒', desc: '激發領導力、熱情與行動力，消除陰鬱情緒。' },
+  { id: 'c2', name: '黑曜石', nums: [1,3,5,6,8], element: '水', cat: '改善缺點', desc: '過濾負面能量、平衡物質慾望、提升專注力。' },
+  { id: 'c3', name: '紅瑪瑙', nums: [1], element: '火', cat: '整體療癒', desc: '保持理性思維與自我控制（手寫註記：紅曜石）。' },
+  { id: 'c4', name: '鈦晶', nums: [1,4,8], element: '土', cat: '發揮長處', desc: '激發創造力與勇氣，穩定情感並增強安全感。' },
+  { id: 'c5', name: '黃水晶', nums: [1,3,5,8], element: '土', cat: '發揮長處', desc: '增強理性思維、團隊合作、組織決斷與自信。' },
+  { id: 'c6', name: '紫水晶', nums: [1,2,7,9], element: '火', cat: '發揮長處', desc: '提升智慧與直覺，抒解壓力（手寫：2.7.9 紫水晶）。' },
+  { id: 'c7', name: '粉晶', nums: [1,2,6,8], element: '火', cat: '發揮長處', desc: '化解冷漠、帶來愛與溫柔，促進同理心與自愛。' },
+  { id: 'c8', name: '月光石', nums: [2,9], element: '水', cat: '整體療癒', desc: '增強同理心與直覺，化解衝突並促進平靜。' },
+  { id: 'c9', name: '藍紋瑪瑙', nums: [2,5], element: '水', cat: '改善缺點', desc: '加強溝通與傾聽能力，帶來寧靜平衡思緒。' },
+  { id: 'c10', name: '葡萄石', nums: [2,7], element: '木', cat: '改善缺點', desc: '舒緩負面情緒與固執，增加包容心。' },
+  { id: 'c11', name: '祖母綠', nums: [2,5,6,9], element: '木', cat: '整體療癒', desc: '平衡情感與理智，減少過度依賴與付出。' },
+  { id: 'c12', name: '東陵玉', nums: [2,4,6], element: '木', cat: '整體療癒', desc: '平衡理性與感性，減少焦躁不安。' },
+  { id: 'c13', name: '黃虎眼', nums: [2,3,4,5], element: '土', cat: '整體療癒', desc: '過濾雜念、增強組織管理與控制衝動。' },
+  { id: 'c14', name: '蘇打石', nums: [3,5], element: '水', cat: '發揮長處', desc: '提升溝通協調與交際能力，激發創造動力。' },
+  { id: 'c15', name: '石榴石', nums: [1,4], element: '火', cat: '整體療癒', desc: '打破既定習慣，促進積極公正與堅強意志。' },
+  { id: 'c16', name: '天河石', nums: [5], element: '水', cat: '整體療癒', desc: '提升勇於創新與專注目標，保持樂觀。' },
+  { id: 'c17', name: '天青石', nums: [6,8], element: '水', cat: '整體療癒', desc: '提升幸福感與內心財富，減輕憂鬱情緒。' },
+  { id: 'c18', name: '白水晶', nums: [7,8,9], element: '金', cat: '整體療癒', desc: '淨化心情、過濾雜念、提升專注力與清晰思緒。' },
+  { id: 'c19', name: '紫鋰輝', nums: [7,9], element: '火', cat: '改善缺點', desc: '設定健康邊界、平衡衝動急躁、提醒自愛。' },
+  { id: 'c20', name: '黑碧璽', nums: [8], element: '水', cat: '發揮長處', desc: '強化領導魅力、行動力與毅力，協助顯化豐盛。' },
+  { id: 'c21', name: '紫龍晶', nums: [9], element: '火', cat: '發揮長處', desc: '增強愛與光、勇氣與堅持的力量。' },
+  { id: 'c22', name: '鋰雲母', nums: [9], element: '水', cat: '改善缺點', desc: '保持冷靜、避免衝動，化解易怒與壓力。' },
+  { id: 'c23', name: '藍晶石', nums: [8], element: '水', cat: '整體療癒', desc: '穩定情緒、消除困惑，促進理性與真理。' }
+];
+
+const ZODIACS = [
+  { name: '摩羯座', num: 1, element: '土', crystal: '石榴石／黑曜石', start: [12,22], end: [1,19] },
+  { name: '水瓶座', num: 2, element: '風', crystal: '紫水晶／螢石', start: [1,20], end: [2,18] },
+  { name: '雙魚座', num: 3, element: '水', crystal: '海藍寶／月光石', start: [2,19], end: [3,20] },
+  { name: '牡羊座', num: 4, element: '火', crystal: '紅寶石／石榴石', start: [3,21], end: [4,19] },
+  { name: '金牛座', num: 5, element: '土', crystal: '祖母綠／黃虎眼', start: [4,20], end: [5,20] },
+  { name: '雙子座', num: 6, element: '風', crystal: '黃水晶／瑪瑙', start: [5,21], end: [6,21] },
+  { name: '巨蟹座', num: 7, element: '水', crystal: '月光石／白水晶', start: [6,22], end: [7,22] },
+  { name: '獅子座', num: 8, element: '火', crystal: '太陽石／黃水晶', start: [7,23], end: [8,22] },
+  { name: '處女座', num: 9, element: '土', crystal: '紅玉髓／東陵玉', start: [8,23], end: [9,22] },
+  { name: '天秤座', num: 1, element: '風', crystal: '粉晶／青金石', start: [9,23], end: [10,23] },
+  { name: '天蠍座', num: 2, element: '水', crystal: '黑曜石／紫水晶', start: [10,24], end: [11,22] },
+  { name: '射手座', num: 3, element: '火', crystal: '綠松石／紫水晶', start: [11,23], end: [12,21] }
+];
+
+const LINES = [
+  { name: '1-2-3 藝術線／才藝線', nums: [1,2,3], type: '主線' },
+  { name: '4-5-6 組織線／完美線', nums: [4,5,6], type: '主線' },
+  { name: '7-8-9 貴人線／權力線', nums: [7,8,9], type: '主線' },
+  { name: '1-4-7 物質線／務實線', nums: [1,4,7], type: '主線' },
+  { name: '2-5-8 感情線／表達線', nums: [2,5,8], type: '主線' },
+  { name: '3-6-9 智慧線／理想線', nums: [3,6,9], type: '主線' },
+  { name: '1-5-9 事業線／工作線', nums: [1,5,9], type: '主線' },
+  { name: '3-5-7 人緣線／直覺線', nums: [3,5,7], type: '主線' },
+  { name: '2-4 靈巧線', nums: [2,4], type: '副線' },
+  { name: '2-6 公平和平線', nums: [2,6], type: '副線' },
+  { name: '4-8 工作狂線', nums: [4,8], type: '副線' },
+  { name: '6-8 誠懇友善線', nums: [6,8], type: '副線' }
+];
+
+let crystalDb = loadDb();
+let currentResult = null;
+let selectedSearchNums = new Set();
+let selectedSearchElements = new Set();
+
+function loadDb() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_CRYSTALS));
+}
+function saveDb() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(crystalDb));
+  renderDbTable();
+  renderSearchResults();
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+function sumDigits(num) {
+  return String(num).replace(/\D/g, '').split('').reduce((a, b) => a + Number(b), 0);
+}
+function reduceToSingle(n) {
+  let x = n;
+  while (x > 9) x = sumDigits(x);
+  return x;
+}
+function getZodiac(m, d) {
+  for (const z of ZODIACS) {
+    const [sm, sd] = z.start;
+    const [em, ed] = z.end;
+    if ((m === sm && d >= sd) || (m === em && d <= ed)) return z;
+  }
+  return ZODIACS[0];
+}
+
+// 計算主流程
+function calculate() {
+  const y = Number(document.getElementById('inYear').value);
+  const m = Number(document.getElementById('inMonth').value);
+  const d = Number(document.getElementById('inDay').value);
+  if (!y || !m || !d || y < 1900 || m < 1 || m > 12 || d < 1 || d > 31) {
+    showToast('請輸入正確的西元年／月／日');
+    return;
+  }
+  const applyBday = document.getElementById('applyBirthday').checked;
+  const pYearTarget = Number(document.getElementById('personalYearSelect').value);
+
+  const innateStr = `${y}${String(m).padStart(2,'0')}${String(d).padStart(2,'0')}`;
+  const innateNums = innateStr.split('').map(Number).filter(n => n > 0);
+  const totalSum = innateStr.split('').reduce((a, b) => a + Number(b), 0);
+
+  let lifePath = totalSum;
+  let masterLabel = '';
+  if ([11, 22, 33].includes(totalSum)) {
+    masterLabel = `${totalSum}/${reduceToSingle(totalSum)}`;
+  }
+  while (lifePath > 9) {
+    lifePath = sumDigits(lifePath);
+    if ([11, 22, 33].includes(lifePath) && !masterLabel) {
+      masterLabel = `${lifePath}/${reduceToSingle(lifePath)}`;
+    }
+  }
+  const talentDigits = String(totalSum).split('').map(Number).filter(n => n > 0);
+  const birthdayNum = reduceToSingle(d);
+  const zodiac = getZodiac(m, d);
+  const pYearSum = sumDigits(pYearTarget) + sumDigits(m) + sumDigits(d);
+  const personalYear = reduceToSingle(pYearSum);
+
+  const counts = {1:0,2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0};
+  innateNums.forEach(n => counts[n]++);
+  talentDigits.forEach(n => counts[n]++);
+  counts[lifePath]++;
+  counts[zodiac.num]++;
+  if (applyBday) counts[birthdayNum]++;
+
+  const missing = Object.keys(counts).map(Number).filter(n => counts[n] === 0);
+  const elements = { '木':0, '火':0, '土':0, '金':0, '水':0 };
+  for (let n = 1; n <= 9; n++) {
+    elements[NUM_DATA[n].element] += counts[n];
+  }
+  const weakElements = Object.keys(elements).filter(e => elements[e] === 0 || elements[e] === Math.min(...Object.values(elements)));
+
+  currentResult = {
+    y, m, d, applyBday, totalSum, lifePath, masterLabel,
+    talentDigits, birthdayNum, zodiac, pYearTarget, personalYear,
+    counts, missing, elements, weakElements
+  };
+
+  renderResult();
+  document.getElementById('resultArea').classList.remove('hidden');
+}
+
+function renderResult() {
+  const r = currentResult;
+  const lpDisplay = r.masterLabel ? `${r.masterLabel}` : `${r.lifePath}`;
+  document.getElementById('coreSummary').innerHTML = `
+    <div class="stat-box"><div class="k">主命數</div><div class="v">${lpDisplay}</div><div class="sub">${NUM_DATA[r.lifePath].element}行</div></div>
+    <div class="stat-box"><div class="k">後天／天賦數</div><div class="v">${r.totalSum}</div><div class="sub">${r.talentDigits.join(' · ')}</div></div>
+    <div class="stat-box"><div class="k">生日數</div><div class="v">${r.birthdayNum}</div><div class="sub">${r.applyBday ? '已入格' : '未入格'}</div></div>
+    <div class="stat-box"><div class="k">星座數</div><div class="v">${r.zodiac.num}</div><div class="sub">${r.zodiac.name}（${r.zodiac.crystal}）</div></div>
+    <div class="stat-box"><div class="k">${r.pYearTarget} 個人流年</div><div class="v">${r.personalYear}</div><div class="sub">${NUM_DATA[r.personalYear].name.split('｜')[1]}</div></div>
+  `;
+
+  renderGridSvg(r.counts);
+
+  // 圈數過多提醒
+  const overflows = [];
+  for (let n = 1; n <= 9; n++) {
+    if (r.counts[n] >= 4) {
+      const next = n === 9 ? 1 : n + 1;
+      overflows.push(`<span class="pill note">數字 ${n} 有 ${r.counts[n]} 圈 → 能量易溢位至「${next}」</span>`);
+    }
+  }
+  document.getElementById('overflowNotes').innerHTML = overflows.join('');
+
+  // 五行條
+  const colors = { '木':'var(--wood)', '火':'var(--fire)', '土':'var(--earth)', '金':'var(--metal)', '水':'var(--water)' };
+  const maxEl = Math.max(...Object.values(r.elements), 1);
+  document.getElementById('elementBars').innerHTML = Object.entries(r.elements).map(([el, val]) => `
+    <div class="bar-row">
+      <div class="bar-label">${el}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.round((val/maxEl)*100)}%;background:${colors[el]}"></div></div>
+      <div style="width:28px;text-align:right;font-weight:600;">${val}</div>
+    </div>
+  `).join('');
+
+  // 缺數
+  document.getElementById('missingSummary').innerHTML = r.missing.length
+    ? r.missing.map(n => `<span class="pill miss">缺 ${n}（${NUM_DATA[n].element}）</span>`).join('')
+    : '<span class="pill note">無空缺數（1–9 齊全）</span>';
+
+  // 連線
+  const activeLines = LINES.filter(l => l.nums.every(n => r.counts[n] > 0));
+  document.getElementById('lineAnalysis').innerHTML = activeLines.length
+    ? activeLines.map(l => `<span class="pill">[${l.type}] ${l.name}</span>`).join('')
+    : '目前無完整主副連線。';
+
+  // 1-9 詳細解析
+  document.getElementById('numberDetails').innerHTML = [1,2,3,4,5,6,7,8,9].map(n => {
+    const info = NUM_DATA[n];
+    const cnt = r.counts[n];
+    const isMiss = cnt === 0;
+    return `
+      <div class="num-detail ${isMiss ? 'missing' : ''}">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong>${info.name}</strong>
+          <span class="pill ${isMiss ? 'miss' : ''}">${isMiss ? '空缺數' : `${cnt} 圈`} · ${info.element}行</span>
+        </div>
+        <div class="crystal-cat"><strong>長處：</strong>${info.strengths}</div>
+        <div class="crystal-cat"><strong>缺點提醒：</strong>${info.weaknesses}</div>
+        <div class="crystal-cat">
+          <strong>整體療癒：</strong>${info.crystals.overall.join('、')} ｜
+          <strong>發揮長處：</strong>${info.crystals.strength.join('、')} ｜
+          <strong>改善缺點：</strong>${info.crystals.improve.join('、')}
+        </div>
+        <div class="hand-note">${info.note}</div>
+      </div>
+    `;
+  }).join('');
+
+  // 補空缺數配色表
+  document.querySelector('#missingColorTable tbody').innerHTML = [1,2,3,4,5,6,7,8,9].map(n => `
+    <tr>
+      <td><strong>${n}</strong> ${r.missing.includes(n) ? '<span class="pill miss">缺</span>' : ''}</td>
+      <td>${NUM_DATA[n].missingColor}</td>
+      <td>${NUM_DATA[n].missingCrystals}</td>
+    </tr>
+  `).join('');
+
+  drawClientCard();
+}
+
+function renderGridSvg(counts) {
+  const pos = {
+    1:[50,50], 4:[150,50], 7:[250,50],
+    2:[50,150], 5:[150,150], 8:[250,150],
+    3:[50,250], 6:[150,250], 9:[250,250]
+  };
+  let svg = `<rect x="5" y="5" width="290" height="290" rx="16" fill="#FCFBF9" stroke="#EAE5DD" stroke-width="2"/>`;
+  svg += `<line x1="100" y1="5" x2="100" y2="295" stroke="#EAE5DD" stroke-width="1.5"/>`;
+  svg += `<line x1="200" y1="5" x2="200" y2="295" stroke="#EAE5DD" stroke-width="1.5"/>`;
+  svg += `<line x1="5" y1="100" x2="295" y2="100" stroke="#EAE5DD" stroke-width="1.5"/>`;
+  svg += `<line x1="5" y1="200" x2="295" y2="200" stroke="#EAE5DD" stroke-width="1.5"/>`;
+
+  LINES.forEach(l => {
+    if (l.nums.every(n => counts[n] > 0)) {
+      const [x1,y1] = pos[l.nums[0]];
+      const [x2,y2] = pos[l.nums[l.nums.length - 1]];
+      svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${l.type==='主線' ? '#B07D62' : '#8C7A6B'}" stroke-width="${l.type==='主線' ? 4 : 2.5}" stroke-dasharray="${l.type==='副線' ? '6,4' : ''}" opacity="0.55" stroke-linecap="round"/>`;
+    }
+  });
+
+  for (let n = 1; n <= 9; n++) {
+    const [cx, cy] = pos[n];
+    const cnt = counts[n];
+    for (let i = 0; i < Math.min(cnt, 5); i++) {
+      svg += `<circle cx="${cx}" cy="${cy}" r="${22 + i * 5}" fill="none" stroke="#6E8275" stroke-width="1.8" opacity="${0.85 - i*0.12}"/>`;
+    }
+    svg += `<text x="${cx}" y="${cy + 7}" text-anchor="middle" font-size="22" font-weight="600" fill="${cnt===0 ? '#C7BEB3' : '#3A352F'}">${n}</text>`;
+  }
+  document.getElementById('gridSvg').innerHTML = svg;
+}
+
+function drawClientCard() {
+  if (!currentResult) return;
+  const r = currentResult;
+  const canvas = document.getElementById('reportCanvas');
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#FAF8F5';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.strokeStyle = '#EAE5DD';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(28, 28, canvas.width - 56, canvas.height - 56);
+
+  ctx.fillStyle = '#7C7368';
+  ctx.font = '18px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('NUMEROLOGY & CRYSTAL REPORT', canvas.width / 2, 92);
+
+  ctx.fillStyle = '#3A352F';
+  ctx.font = 'bold 38px sans-serif';
+  ctx.fillText(document.getElementById('cardTitle').value || '專屬生命靈數能量卡', canvas.width / 2, 146);
+
+  const client = document.getElementById('cardClient').value.trim();
+  ctx.font = '24px sans-serif';
+  ctx.fillStyle = '#8C7A6B';
+  ctx.fillText(`${client ? client + ' · ' : ''}${r.y} / ${r.m} / ${r.d}`, canvas.width / 2, 198);
+
+  let yPos = 268;
+  ctx.textAlign = 'left';
+  const drawBox = (title, lines) => {
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(64, yPos, canvas.width - 128, 46 + lines.length * 36);
+    ctx.strokeStyle = '#EAE5DD';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(64, yPos, canvas.width - 128, 46 + lines.length * 36);
+    ctx.fillStyle = '#8C7A6B';
+    ctx.font = 'bold 20px sans-serif';
+    ctx.fillText(title, 88, yPos + 34);
+    ctx.fillStyle = '#3A352F';
+    ctx.font = '22px sans-serif';
+    lines.forEach((line, idx) => {
+      ctx.fillText(line, 88, yPos + 70 + idx * 36);
+    });
+    yPos += 68 + lines.length * 36;
+  };
+
+  if (document.getElementById('chkShowCore').checked) {
+    drawBox('核心數字', [
+      `主命數：${r.masterLabel || r.lifePath}（${NUM_DATA[r.lifePath].element}行）`,
+      `後天／天賦數：${r.totalSum}（${r.talentDigits.join(' · ')}）`,
+      `生日數：${r.birthdayNum}`
+    ]);
+  }
+  if (document.getElementById('chkShowZodiac').checked) {
+    drawBox('太陽星座數', [
+      `${r.zodiac.name} · 星座數 ${r.zodiac.num}（${r.zodiac.element}）`,
+      `推薦水晶：${r.zodiac.crystal}`
+    ]);
+  }
+  if (document.getElementById('chkShowMissing').checked) {
+    const missText = r.missing.length ? r.missing.join('、') : '無空缺數';
+    const missCrystals = r.missing.length
+      ? r.missing.slice(0, 3).map(n => `${n}:${NUM_DATA[n].crystals.overall[0]}`).join(' ｜ ')
+      : '均衡配置：白水晶、粉晶';
+    drawBox('空缺數與補能量水晶', [
+      `空缺數：${missText}`,
+      `優先推薦：${missCrystals}`
+    ]);
+  }
+  if (document.getElementById('chkShowYear').checked) {
+    drawBox(`${r.pYearTarget} 個人流年`, [
+      `流年數 ${r.personalYear} · ${NUM_DATA[r.personalYear].name.split('｜')[1]}`
+    ]);
+  }
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#7C7368';
+  ctx.font = '20px sans-serif';
+  ctx.fillText(document.getElementById('cardBrand').value || '自然能量療法筆記', canvas.width / 2, canvas.height - 62);
+}
+
+// 速查器
+function initSearchChips() {
+  const numBox = document.getElementById('searchNums');
+  const elBox = document.getElementById('searchElements');
+  numBox.innerHTML = [1,2,3,4,5,6,7,8,9].map(n => `<button class="chip" data-num="${n}">${n}</button>`).join('');
+  elBox.innerHTML = ['木','火','土','金','水'].map(e => `<button class="chip" data-el="${e}">${e}</button>`).join('');
+  numBox.addEventListener('click', ev => {
+    const btn = ev.target.closest('[data-num]');
+    if (!btn) return;
+    const n = Number(btn.dataset.num);
+    if (selectedSearchNums.has(n)) selectedSearchNums.delete(n); else selectedSearchNums.add(n);
+    btn.classList.toggle('active');
+    renderSearchResults();
+  });
+  elBox.addEventListener('click', ev => {
+    const btn = ev.target.closest('[data-el]');
+    if (!btn) return;
+    const e = btn.dataset.el;
+    if (selectedSearchElements.has(e)) selectedSearchElements.delete(e); else selectedSearchElements.add(e);
+    btn.classList.toggle('active');
+    renderSearchResults();
+  });
+}
+
+function renderSearchResults() {
+  let list = crystalDb.slice();
+  if (selectedSearchNums.size > 0 || selectedSearchElements.size > 0) {
+    list = list.filter(c => {
+      const matchNum = selectedSearchNums.size === 0 || c.nums.some(n => selectedSearchNums.has(n));
+      const matchEl = selectedSearchElements.size === 0 || selectedSearchElements.has(c.element);
+      return matchNum && matchEl;
+    });
+    list.sort((a, b) => {
+      const sa = a.nums.filter(n => selectedSearchNums.has(n)).length;
+      const sb = b.nums.filter(n => selectedSearchNums.has(n)).length;
+      return sb - sa;
+    });
+  }
+  document.getElementById('searchCount').textContent = list.length;
+  document.getElementById('searchResults').innerHTML = list.map(c => `
+    <tr>
+      <td><strong>${c.name}</strong></td>
+      <td>${c.nums.join(', ')}</td>
+      <td>${c.element}</td>
+      <td><span class="pill">${c.cat}</span> ${c.desc}</td>
+    </tr>
+  `).join('') || '<tr><td colspan="4" class="muted">沒有符合條件的水晶</td></tr>';
+}
+
+// 後台管理
+function renderDbTable() {
+  const kw = document.getElementById('dbSearch').value.trim().toLowerCase();
+  const rows = crystalDb.filter(c =>
+    !kw || c.name.toLowerCase().includes(kw) || c.desc.toLowerCase().includes(kw) || c.nums.join(',').includes(kw)
+  );
+  document.getElementById('dbTableBody').innerHTML = rows.map(c => `
+    <tr>
+      <td><strong>${c.name}</strong></td>
+      <td>${c.nums.join(', ')}</td>
+      <td>${c.element}</td>
+      <td>${c.cat}</td>
+      <td style="white-space:nowrap;">
+        <button class="btn btn-outline btn-sm" onclick="editCrystal('${c.id}')">編輯</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteCrystal('${c.id}')">刪除</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+window.editCrystal = function(id) {
+  const c = crystalDb.find(x => x.id === id);
+  if (!c) return;
+  document.getElementById('editId').value = c.id;
+  document.getElementById('dbName').value = c.name;
+  document.getElementById('dbElement').value = c.element;
+  document.getElementById('dbNums').value = c.nums.join(',');
+  document.getElementById('dbCat').value = c.cat;
+  document.getElementById('dbDesc').value = c.desc;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+window.deleteCrystal = function(id) {
+  crystalDb = crystalDb.filter(x => x.id !== id);
+  saveDb();
+  showToast('已刪除水晶資料');
+};
+
+// 事件綁定
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    ['calc','search','db'].forEach(t => {
+      document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== btn.dataset.tab);
+    });
+  });
+});
+
+document.getElementById('btnCalc').addEventListener('click', calculate);
+document.getElementById('applyBirthday').addEventListener('change', () => { if (currentResult) calculate(); });
+document.getElementById('personalYearSelect').addEventListener('change', () => { if (currentResult) calculate(); });
+
+document.getElementById('btnModePro').addEventListener('click', () => {
+  document.getElementById('proView').classList.remove('hidden');
+  document.getElementById('clientView').classList.add('hidden');
+  document.getElementById('btnModePro').className = 'btn btn-primary';
+  document.getElementById('btnModeClient').className = 'btn btn-outline';
+});
+document.getElementById('btnModeClient').addEventListener('click', () => {
+  document.getElementById('proView').classList.add('hidden');
+  document.getElementById('clientView').classList.remove('hidden');
+  document.getElementById('btnModePro').className = 'btn btn-outline';
+  document.getElementById('btnModeClient').className = 'btn btn-primary';
+  drawClientCard();
+});
+
+document.getElementById('btnGenCard').addEventListener('click', () => {
+  drawClientCard();
+  showToast('已更新客戶小卡預覽');
+});
+document.getElementById('btnDownloadCard').addEventListener('click', () => {
+  const canvas = document.getElementById('reportCanvas');
+  const link = document.createElement('a');
+  link.download = 'numerology-report.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+});
+
+document.getElementById('btnImportCurrentMissing').addEventListener('click', () => {
+  if (!currentResult) { showToast('請先在「命盤計算」輸入生日'); return; }
+  selectedSearchNums = new Set(currentResult.missing);
+  selectedSearchElements = new Set(currentResult.weakElements);
+  document.querySelectorAll('#searchNums .chip').forEach(b => b.classList.toggle('active', selectedSearchNums.has(Number(b.dataset.num))));
+  document.querySelectorAll('#searchElements .chip').forEach(b => b.classList.toggle('active', selectedSearchElements.has(b.dataset.el)));
+  renderSearchResults();
+  showToast('已帶入目前生日缺數與弱勢五行');
+});
+document.getElementById('btnClearFilter').addEventListener('click', () => {
+  selectedSearchNums.clear();
+  selectedSearchElements.clear();
+  document.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+  renderSearchResults();
+});
+document.getElementById('btnCopySearch').addEventListener('click', () => {
+  const rows = Array.from(document.querySelectorAll('#searchResults tr')).map(tr => tr.innerText.replace(/\t/g, ' | ')).join('\n');
+  navigator.clipboard.writeText(rows).then(() => showToast('已複製速查結果'));
+});
+
+document.getElementById('btnSaveDb').addEventListener('click', () => {
+  const id = document.getElementById('editId').value || `c_${Date.now()}`;
+  const name = document.getElementById('dbName').value.trim();
+  if (!name) { showToast('請輸入水晶名稱'); return; }
+  const nums = document.getElementById('dbNums').value.split(',').map(s => Number(s.trim())).filter(n => n >= 1 && n <= 9);
+  const item = {
+    id,
+    name,
+    element: document.getElementById('dbElement').value,
+    nums,
+    cat: document.getElementById('dbCat').value.trim() || '自訂',
+    desc: document.getElementById('dbDesc').value.trim()
+  };
+  const idx = crystalDb.findIndex(x => x.id === id);
+  if (idx >= 0) crystalDb[idx] = item; else crystalDb.unshift(item);
+  saveDb();
+  document.getElementById('btnResetForm').click();
+  showToast('水晶資料已儲存');
+});
+document.getElementById('btnResetForm').addEventListener('click', () => {
+  document.getElementById('editId').value = '';
+  document.getElementById('dbName').value = '';
+  document.getElementById('dbNums').value = '';
+  document.getElementById('dbCat').value = '';
+  document.getElementById('dbDesc').value = '';
+});
+document.getElementById('dbSearch').addEventListener('input', renderDbTable);
+document.getElementById('btnExportJson').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(crystalDb, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'crystal-db-backup.json';
+  a.click();
+});
+document.getElementById('importJsonFile').addEventListener('change', ev => {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (Array.isArray(parsed)) {
+        crystalDb = parsed;
+        saveDb();
+        showToast('JSON 匯入成功');
+      }
+    } catch (e) { showToast('JSON 格式錯誤'); }
+  };
+  reader.readAsText(file);
+});
+document.getElementById('btnRestoreDefault').addEventListener('click', () => {
+  crystalDb = JSON.parse(JSON.stringify(DEFAULT_CRYSTALS));
+  saveDb();
+  showToast('已恢復系統預設資料庫');
+});
+
+initSearchChips();
+renderSearchResults();
+renderDbTable();
+</script>
+</body>
+</html>
