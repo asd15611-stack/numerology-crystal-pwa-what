@@ -245,13 +245,78 @@
     th { color: var(--muted); font-weight: 600; background: #FCFBF9; }
     .num-detail {
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
       background: #FCFBF9;
     }
     .num-detail.missing { border-left: 4px solid var(--terra); background: #FFFBF9; }
-    .crystal-cat { margin-top: 8px; font-size: 13px; }
+    .detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .detail-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .detail-label {
+      flex-shrink: 0;
+      min-width: 72px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-align: center;
+      margin-top: 2px;
+    }
+    .detail-label.good { background: #E9F0EC; color: #4A6352; }
+    .detail-label.warn { background: #F6ECE9; color: #944A3C; }
+    .crystal-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+    .crystal-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px solid #F3EFEA;
+      font-size: 14px;
+    }
+    .crystal-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .crystal-row:first-child { padding-top: 0; }
+    .crystal-tag {
+      flex-shrink: 0;
+      min-width: 72px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-align: center;
+    }
+    .crystal-list {
+      color: var(--text);
+      font-weight: 500;
+      line-height: 1.5;
+    }
     .hand-note {
       background: #F4F1E8;
       border-left: 3px solid var(--accent);
@@ -301,6 +366,117 @@
     }
     .toast.show { opacity: 1; }
     .muted { color: var(--muted); font-size: 13px; }
+    /* 全站統一一目了然排版 */
+    .line-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .line-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #FCFBF9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .line-badge {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .line-badge.main { background: #F0E6DC; color: #8C5A3C; }
+    .line-badge.sub { background: #E9F0EC; color: #4A6352; }
+    .miss-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .miss-card {
+      background: #FFFBF9;
+      border: 1px solid #EBDAD3;
+      color: #944A3C;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .ok-card {
+      background: #E9F0EC;
+      color: #4A6352;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .stat-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 86px;
+    }
+    .table-wrap table th, .table-wrap table td {
+      padding: 12px 10px;
+    }
+    .crystal-chip {
+      display: inline-block;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .note-box {
+      background: #F4F1E8;
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+      margin-top: 10px;
+      color: #4E463B;
+      line-height: 1.6;
+    }
+    .note-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .note-item {
+      margin: 2px 0;
+    }
+    .overflow-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .overflow-item {
+      background: #E9F0EC;
+      color: #4A6352;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .search-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
   </style>
 </head>
 <body>
@@ -857,7 +1033,9 @@ function renderResult() {
       overflows.push(`<span class="pill note">數字 ${n} 有 ${r.counts[n]} 圈 → 能量易溢位至「${next}」</span>`);
     }
   }
-  document.getElementById('overflowNotes').innerHTML = overflows.join('');
+  document.getElementById('overflowNotes').innerHTML = overflows.length
+    ? `<div class="overflow-list">${overflows.map(t => `<div class="overflow-item">${t.replace(/<[^>]+>/g,'')}</div>`).join('')}</div>`
+    : '';
 
   // 五行條
   const colors = { '木':'var(--wood)', '火':'var(--fire)', '土':'var(--earth)', '金':'var(--metal)', '水':'var(--water)' };
@@ -872,44 +1050,62 @@ function renderResult() {
 
   // 缺數
   document.getElementById('missingSummary').innerHTML = r.missing.length
-    ? r.missing.map(n => `<span class="pill miss">缺 ${n}（${NUM_DATA[n].element}）</span>`).join('')
-    : '<span class="pill note">無空缺數（1–9 齊全）</span>';
+    ? `<div class="miss-grid">${r.missing.map(n => `<div class="miss-card">缺 ${n}｜${NUM_DATA[n].element}行</div>`).join('')}</div>`
+    : '<span class="ok-card">✓ 1–9 數字齊全，無空缺數</span>';
 
-  // 連線
+  // 連線（每條獨立一排）
   const activeLines = LINES.filter(l => l.nums.every(n => r.counts[n] > 0));
   document.getElementById('lineAnalysis').innerHTML = activeLines.length
-    ? activeLines.map(l => `<span class="pill">[${l.type}] ${l.name}</span>`).join('')
-    : '目前無完整主副連線。';
+    ? `<div class="line-list">${activeLines.map(l => `<div class="line-item"><span class="line-badge ${l.type==='主線' ? 'main' : 'sub'}">${l.type}</span><strong>${l.name}</strong></div>`).join('')}</div>`
+    : '<span class="muted">目前無完整主副連線。</span>';
 
-  // 1-9 詳細解析
+  // 1-9 詳細解析（每項獨立一排、對齊易讀）
   document.getElementById('numberDetails').innerHTML = [1,2,3,4,5,6,7,8,9].map(n => {
     const info = NUM_DATA[n];
     const cnt = r.counts[n];
     const isMiss = cnt === 0;
     return `
       <div class="num-detail ${isMiss ? 'missing' : ''}">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <strong>${info.name}</strong>
+        <div class="detail-header">
+          <strong style="font-size:16px;">${info.name}</strong>
           <span class="pill ${isMiss ? 'miss' : ''}">${isMiss ? '空缺數' : `${cnt} 圈`} · ${info.element}行</span>
         </div>
-        <div class="crystal-cat"><strong>長處：</strong>${info.strengths}</div>
-        <div class="crystal-cat"><strong>缺點提醒：</strong>${info.weaknesses}</div>
-        <div class="crystal-cat">
-          <strong>整體療癒：</strong>${info.crystals.overall.join('、')} ｜
-          <strong>發揮長處：</strong>${info.crystals.strength.join('、')} ｜
-          <strong>改善缺點：</strong>${info.crystals.improve.join('、')}
+        <div class="detail-row">
+          <span class="detail-label good">長處</span>
+          <span>${info.strengths}</span>
         </div>
-        <div class="hand-note">${info.note}</div>
+        <div class="detail-row">
+          <span class="detail-label warn">缺點提醒</span>
+          <span>${info.weaknesses}</span>
+        </div>
+        <div class="crystal-box">
+          <div class="crystal-row">
+            <span class="crystal-tag">整體療癒</span>
+            <div class="crystal-list">${info.crystals.overall.map(c => `<span class="crystal-chip">${c}</span>`).join('')}</div>
+          </div>
+          <div class="crystal-row">
+            <span class="crystal-tag">發揮長處</span>
+            <div class="crystal-list">${info.crystals.strength.map(c => `<span class="crystal-chip">${c}</span>`).join('')}</div>
+          </div>
+          <div class="crystal-row">
+            <span class="crystal-tag">改善缺點</span>
+            <div class="crystal-list">${info.crystals.improve.map(c => `<span class="crystal-chip">${c}</span>`).join('')}</div>
+          </div>
+        </div>
+        <div class="note-box">
+          <div class="note-title">重點筆記</div>
+          ${info.note.replace(/^手寫筆記：/, '').split('｜').map(s => `<div class="note-item">• ${s.trim()}</div>`).join('')}
+        </div>
       </div>
     `;
   }).join('');
 
-  // 補空缺數配色表
+  // 補空缺數配色表（水晶分開標籤化）
   document.querySelector('#missingColorTable tbody').innerHTML = [1,2,3,4,5,6,7,8,9].map(n => `
     <tr>
-      <td><strong>${n}</strong> ${r.missing.includes(n) ? '<span class="pill miss">缺</span>' : ''}</td>
-      <td>${NUM_DATA[n].missingColor}</td>
-      <td>${NUM_DATA[n].missingCrystals}</td>
+      <td style="white-space:nowrap;"><strong>${n}</strong> ${r.missing.includes(n) ? '<span class="pill miss">缺</span>' : ''}</td>
+      <td style="white-space:nowrap;">${NUM_DATA[n].missingColor}</td>
+      <td>${NUM_DATA[n].missingCrystals.split('、').map(c => `<span class="crystal-chip">${c}</span>`).join('')}</td>
     </tr>
   `).join('');
 
@@ -1068,10 +1264,13 @@ function renderSearchResults() {
   document.getElementById('searchCount').textContent = list.length;
   document.getElementById('searchResults').innerHTML = list.map(c => `
     <tr>
-      <td><strong>${c.name}</strong></td>
-      <td>${c.nums.join(', ')}</td>
-      <td>${c.element}</td>
-      <td><span class="pill">${c.cat}</span> ${c.desc}</td>
+      <td style="white-space:nowrap;"><strong>${c.name}</strong></td>
+      <td style="white-space:nowrap;">${c.nums.map(n => `<span class="pill" style="margin:0 2px 0 0;">${n}</span>`).join('')}</td>
+      <td style="white-space:nowrap;">${c.element}</td>
+      <td>
+        <div class="search-meta"><span class="line-badge sub">${c.cat}</span></div>
+        <div style="font-size:13px;line-height:1.5;">${c.desc}</div>
+      </td>
     </tr>
   `).join('') || '<tr><td colspan="4" class="muted">沒有符合條件的水晶</td></tr>';
 }
